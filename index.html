@@ -366,6 +366,13 @@ function defaultRetreat(name = "Retiro de los Elementos — Samaipata") {
   };
 }
 
+const DEFAULT_SHEETS_URL = "https://google.com";
+
+function getSheetsUrl() {
+  const savedUrl = localStorage.getItem(URL_KEY);
+  return savedUrl !== null ? savedUrl : DEFAULT_SHEETS_URL;
+}
+
 function init() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
@@ -376,7 +383,8 @@ function init() {
     state = { activeId: r.id, retreats: [r] };
   }
   if (!state.activeId) state.activeId = state.retreats[0].id;
-  const url = localStorage.getItem(URL_KEY) || "";
+  
+  const url = getSheetsUrl();
   document.getElementById("sheetsUrl").value = url;
   if (url) setSyncStatus("Sheets listo");
   renderAll();
@@ -389,7 +397,7 @@ function current() {
 function saveLocal(autoCloud = true) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   renderAll();
-  if (autoCloud && localStorage.getItem(URL_KEY)) {
+  if (autoCloud && getSheetsUrl()) {
     syncToCloud(true);
   }
 }
@@ -405,7 +413,7 @@ function saveSheetsUrl() {
 }
 
 async function syncToCloud(silent = false) {
-  const url = localStorage.getItem(URL_KEY);
+  const url = getSheetsUrl();
   if (!url) { if (!silent) alert("Configura primero la URL de Google Apps Script en la pestaña Configuración."); return; }
   setSyncStatus("Guardando...");
   try {
@@ -423,6 +431,31 @@ async function syncToCloud(silent = false) {
   } catch (e) {
     setSyncStatus("Error sync");
     if (!silent) alert("No se pudo conectar con Google Sheets: " + e.message);
+  }
+}
+
+async function syncFromCloud() {
+  const url = getSheetsUrl();
+  if (!url) { alert("Configura primero la URL de Google Apps Script en la pestaña Configuración."); return; }
+  setSyncStatus("Cargando...");
+  try {
+    const res = await fetch(url);
+    const json = await res.json();
+    if (json.status === "ok" && json.data && json.data.retreats) {
+      state = json.data;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      setSyncStatus("Actualizado ✓");
+      alert("Datos cargados desde Google Sheets.");
+    } else if (json.status === "empty") {
+      setSyncStatus("Sheets vacío");
+      alert("La hoja de cálculo aún no tiene datos guardados.");
+    } else {
+      throw new Error(json.message || "Formato inválido");
+    }
+  } catch (e) {
+    setSyncStatus("Error carga");
+    alert("Error al leer Google Sheets: " + e.message);
   }
 }
 
