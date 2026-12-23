@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retiros de los Elementos — Abuela Carmiña</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #23201b;
+    --muted: #6b6459;
+    --line: #e4ded3;
+    --accent: #7a4b2a;
+    --accent-dark: #5c371d;
+    --green: #2d6a4f;
+    --green-bg: #e6f4ed;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --blue: #1d4ed8;
+    --blue-bg: #dbeafe;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  header {
+    background: var(--accent); color: #fff; padding: 14px 20px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, input, textarea, button {
+    padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line);
+    font-size: 0.9rem; background: #fff; color: var(--ink);
+  }
+  button { cursor: pointer; font-weight: 600; border: none; background: var(--accent); color: #fff; }
+  button:hover { background: var(--accent-dark); }
+  button.sec { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  button.sec:hover { background: #efeae1; }
+  button.sm { padding: 5px 9px; font-size: 0.8rem; }
+  button.danger { background: var(--red); color: #fff; }
+  .sync-pill {
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 99px;
+    background: rgba(255,255,255,0.18); color: #fff;
+  }
+  nav {
+    display: flex; overflow-x: auto; gap: 6px; padding: 10px 20px;
+    background: #ede8de; border-bottom: 1px solid var(--line);
+  }
+  nav button { background: transparent; color: var(--muted); white-space: nowrap; }
+  nav button.active { background: var(--accent); color: #fff; }
+  main { max-width: 1150px; margin: 18px auto; padding: 0 16px 40px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 15px; margin-bottom: 14px;
+  }
+  .kpi-title { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+  .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; background: #faf8f4; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+  .b-ok { background: var(--green-bg); color: var(--green); }
+  .b-warn { background: var(--amber-bg); color: var(--amber); }
+  .b-bad { background: var(--red-bg); color: var(--red); }
+  .b-info { background: var(--blue-bg); color: var(--blue); }
+  .alert-box { background: var(--amber-bg); color: #78350f; padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
+  .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chk-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); gap: 8px; }
+  .chk-row.done span { text-decoration: line-through; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Retiros de los Elementos — Abuela Carmiña</h1>
+    <div id="headerMeta" class="muted" style="color:#f3e9dc;"></div>
+  </div>
+  <div class="top-controls">
+    <select id="retreatSelect" onchange="switchRetreat(this.value)"></select>
+    <button class="sec sm" onclick="createNewRetreat()">+ Nuevo Retiro</button>
+    <span id="syncStatus" class="sync-pill">Local</span>
+    <button class="sec sm" onclick="syncFromCloud()">↓ Cargar Sheets</button>
+    <button class="sec sm" onclick="syncToCloud()">↑ Guardar Sheets</button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button class="active" onclick="showTab('resumen', this)">Resumen y Cupos</button>
+  <button onclick="showTab('participantes', this)">Participantes y Salud</button>
+  <button onclick="showTab('gastos', this)">Proveedores y Traslados</button>
+  <button onclick="showTab('equipo', this)">Equipo y Viáticos</button>
+  <button onclick="showTab('inventario', this)">Checklist Físico</button>
+  <button onclick="showTab('plan', this)">Plan y Horas</button>
+  <button onclick="showTab('config', this)">Configuración / Sheets</button>
+</nav>
+
+<main>
+  <!-- RESUMEN -->
+  <section id="resumen" class="section active">
+    <div class="grid-4" id="kpiGrid"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Datos del Retiro Actual</h3>
+        <div class="form-grid">
+          <label>Nombre del Retiro <input id="mName" onchange="updateMeta()"></label>
+          <label>Ciudad / Lugar <input id="mCity" onchange="updateMeta()"></label>
+          <label>Fechas <input id="mDates" placeholder="Ej. 15-17 Ene 2027" onchange="updateMeta()"></label>
+          <label>Cupo Máximo <input id="mCap" type="number" min="1" onchange="updateMeta()"></label>
+          <label>Aporte Sugerido (Bs) <input id="mPrice" type="number" min="0" onchange="updateMeta()"></label>
+        </div>
+        <div class="muted" id="autoDurationSummary"></div>
+      </div>
+      <div class="card">
+        <h3>Alertas Médicas y Alimentarias</h3>
+        <div id="healthAlertsList" class="muted">Sin alertas registradas.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Desglose de Egresos por Categoría (Bs)</h3>
+      <div id="categoryBreakdown"></div>
+    </div>
+  </section>
+
+  <!-- PARTICIPANTES -->
+  <section id="participantes" class="section">
+    <div id="waitlistBanner" class="alert-box" style="display:none;"></div>
+    <div class="card">
+      <h3>Inscribir Participante + Ficha Médica</h3>
+      <form onsubmit="addParticipant(event)">
+        <div class="form-grid">
+          <label>Nombre completo * <input id="pName" required></label>
+          <label>Teléfono / WhatsApp <input id="pPhone"></label>
+          <label>Ciudad origen <input id="pCity"></label>
+          <label>Costo Retiro (Bs) <input id="pTotal" type="number" min="0" required></label>
+          <label>Abonado (Bs) <input id="pPaid" type="number" min="0" value="0"></label>
+          <label>Método / Nota pago <input id="pMethod" placeholder="QR, efectivo..."></label>
+          <label>Alergias / Dieta <input id="pAllergies" placeholder="Vegetariano, alergia picaduras..."></label>
+          <label>Condición médica / Medicación <input id="pMedical" placeholder="Asma, presión, ninguna..."></label>
+          <label>Contacto emergencia (Nombre) <input id="pEmergName"></label>
+          <label>Tel. emergencia <input id="pEmergPhone"></label>
+        </div>
+        <button type="submit">Registrar Participante</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h3 style="margin:0;">Lista de Inscritos</h3>
+        <select id="pFilter" onchange="renderParticipants()">
+          <option value="all">Todos</option>
+          <option value="confirmed">Confirmados (en cupo)</option>
+          <option value="waitlist">Lista de espera</option>
+          <option value="pending">Con saldo pendiente</option>
+          <option value="health">Con alerta médica/dieta</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Participante</th>
+              <th>Estado</th>
+              <th>Pagos (Bs)</th>
+              <th>Salud / Emergencia</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="pTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GASTOS PROVEEDORES -->
+  <section id="gastos" class="section">
+    <div class="card">
+      <h3>Registrar Gasto de Proveedor o Logística</h3>
+      <form onsubmit="addExpense(event)">
+        <div class="form-grid">
+          <label>Categoría
+            <select id="eCat">
+              <option value="Alquiler del local">Alquiler del local</option>
+              <option value="Comidas y cocina">Comidas y cocina</option>
+              <option value="Logística y Traslados">Logística y Traslados</option>
+              <option value="Materiales e insumos">Materiales e insumos (leña, agua, té...)</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </label>
+          <label>Subtipo / Etiqueta
+            <select id="eSub">
+              <option value="General">General</option>
+              <option value="Transporte de materiales">Transporte de materiales</option>
+              <option value="Pasajes equipo/viaje">Pasajes equipo/viaje</option>
+              <option value="Traslado mixto">Traslado mixto (carga + personas)</option>
+              <option value="Leña / Carbón">Leña / Carbón</option>
+              <option value="Agua / Infusiones">Bidones de agua / Té / Café</option>
+            </select>
+          </label>
+          <label>Detalle * <input id="eConcept" required placeholder="Ej. 10 cargas de leña, pasajes flota..."></label>
+          <label>Proveedor <input id="eVendor"></label>
+          <label>Monto Total (Bs) * <input id="eAmount" type="number" min="0" step="0.5" required></label>
+          <label>Pagado (Bs) <input id="ePaid" type="number" min="0" step="0.5" value="0"></label>
+          <label>Notas <input id="eNotes"></label>
+        </div>
+        <button type="submit">Agregar Gasto</button>
+      </form>
+    </div>
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Categoría / Subtipo</th><th>Detalle y Proveedor</th><th>Montos (Bs)</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="eTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="section">
+    <div class="card">
+      <h3>Equipo de Apoyo, Honorarios y Viáticos</h3>
+      <form onsubmit="addAssistant(event)">
+        <div class="form-grid">
+          <label>Nombre * <input id="aName" required></label>
+          <label>Rol
+            <select id="aRole">
+              <option value="Sahumador/a">Sahumador/a</option>
+              <option value="Hombre de Fuego">Hombre de Fuego</option>
+              <option value="Ayudante">Ayudante</option>
+              <option value="Cocina / Logística">Cocina / Logística</option>
+            </select>
+          </label>
+          <label>Teléfono <input id="aPhone"></label>
+          <label>Tareas asignadas <input id="aTasks" placeholder="Cuidado del fuego, asistencia altar..."></label>
+          <label>Honorario (Bs) <input id="aFee" type="number" min="0" value="0"></label>
+          <label>Viáticos / Pasajes / Estadía (Bs) <input id="aPerDiem" type="number" min="0" value="0"></label>
+          <label>Total Pagado (Bs) <input id="aPaid" type="number" min="0" value="0"></label>
+        </div>
+        <button type="submit">Agregar al Equipo</button>
+      </form>
+    </div>
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Integrante</th><th>Rol y Tareas</th><th>Honorario + Viáticos (Bs)</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="aTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHECKLIST INVENTARIO -->
+  <section id="inventario" class="section">
+    <div class="card">
+      <h3>Checklist Físico de Materiales y Equipo</h3>
+      <p class="muted">Verifica lo que debe cargarse antes de salir y recuperarse al volver.</p>
+      <form onsubmit="addCheckItem(event)" class="form-grid">
+        <label>Ítem * <input id="cName" required placeholder="Ej. Sahumadores de barro, botiquín, 6 bidones agua"></label>
+        <label>Tipo
+          <select id="cType">
+            <option value="Retornable (Equipo)">Retornable (Equipo)</option>
+            <option value="Consumible">Consumible</option>
+            <option value="Botiquín / Seguridad">Botiquín / Seguridad</option>
+          </select>
+        </label>
+        <label>Responsable <input id="cOwner" placeholder="Quién lo lleva"></label>
+        <div style="display:flex; align-items:flex-end;"><button type="submit">Añadir Ítem</button></div>
+      </form>
+      <div id="checkListContainer" style="margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <!-- PLAN Y HORAS -->
+  <section id="plan" class="section">
+    <div class="card">
+      <h3>Agenda del Retiro (Cálculo Automático de Días y Horas)</h3>
+      <form onsubmit="addPlanBlock(event)">
+        <div class="form-grid">
+          <label>Día # <input id="plDay" type="number" min="1" value="1" required></label>
+          <label>Hora Inicio <input id="plStart" type="time" value="08:00" required></label>
+          <label>Hora Fin <input id="plEnd" type="time" value="10:00" required></label>
+          <label>Actividad / Ceremonia * <input id="plTitle" required placeholder="Ej. Encendido del Fuego Sagrado"></label>
+          <label>Responsable / Notas <input id="plNotes" placeholder="Abuela Carmiña + Hombre de Fuego"></label>
+        </div>
+        <button type="submit">Agregar Bloque</button>
+      </form>
+      <div id="planSummary" class="alert-box" style="margin-top:12px; background:#efeae1; color:var(--ink);"></div>
+      <div id="planList"></div>
+    </div>
+  </section>
+
+  <!-- CONFIGURACION -->
+  <section id="config" class="section">
+    <div class="card">
+      <h3>Conexión con Google Sheets (Base de Datos Compartida)</h3>
+      <p class="muted">Pega aquí la URL de la aplicación web generada desde <strong>Apps Script</strong> (termina en <code>/exec</code>).</p>
+      <div class="form-grid">
+        <label style="grid-column: 1 / -1;">URL de Google Apps Script
+          <input id="sheetsUrl" placeholder="https://script.google.com/macros/s/AKfycbz1tfJOzYz87oEnpgF_v2e1f-wJVkJpO_jZWv8YPdkILonH92_2jDOZuIklWYX87NO4/exec" onchange="saveSheetsUrl()">
+        </label>
+      </div>
+      <div class="row-actions">
+        <button onclick="syncToCloud()">Subir datos actuales a Sheets</button>
+        <button class="sec" onclick="syncFromCloud()">Descargar datos desde Sheets</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Respaldo Manual y Datos de Prueba</h3>
+      <div class="row-actions">
+        <button class="sec" onclick="exportJSON()">Exportar JSON</button>
+        <button class="sec" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="sec" onclick="loadSampleData()">Cargar Datos de Ejemplo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL FICHA PARTICIPANTE -->
+<div id="ficheModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="ficheContent"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "abuela_carmina_retiros_v2";
+const URL_KEY = "abuela_carmina_sheets_url";
+
+let state = {
+  activeId: null,
+  retreats: []
+};
+
+function uid() { return Math.random().toString(36).slice(2, 9); }
+
+function defaultRetreat(name = "Retiro de los Elementos — Samaipata") {
+  return {
+    id: uid(),
+    meta: { name, city: "Samaipata", dates: "Próxima fecha", capacity: 25, defaultPrice: 850 },
+    participants: [],
+    expenses: [],
+    assistants: [],
+    checklist: [
+      { id: uid(), name: "Sahumadores y copal / resinas", type: "Retornable (Equipo)", owner: "Sahumadores", done: false },
+      { id: uid(), name: "Botiquín de primeros auxilios y quemaduras", type: "Botiquín / Seguridad", owner: "Coordinación", done: false },
+      { id: uid(), name: "Bidones de agua potable", type: "Consumible", owner: "Logística", done: false }
+    ],
+    plan: []
+  };
+}
+
+function init() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try { state = JSON.parse(saved); } catch(e) {}
+  }
+  if (!state.retreats || !state.retreats.length) {
+    const r = defaultRetreat();
+    state = { activeId: r.id, retreats: [r] };
+  }
+  if (!state.activeId) state.activeId = state.retreats[0].id;
+  const url = localStorage.getItem(URL_KEY) || "";
+  document.getElementById("sheetsUrl").value = url;
+  if (url) setSyncStatus("Sheets listo");
+  renderAll();
+}
+
+function current() {
+  return state.retreats.find(r => r.id === state.activeId) || state.retreats[0];
+}
+
+function saveLocal(autoCloud = true) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderAll();
+  if (autoCloud && localStorage.getItem(URL_KEY)) {
+    syncToCloud(true);
+  }
+}
+
+function setSyncStatus(msg) {
+  document.getElementById("syncStatus").textContent = msg;
+}
+
+function saveSheetsUrl() {
+  const url = document.getElementById("sheetsUrl").value.trim();
+  localStorage.setItem(URL_KEY, url);
+  setSyncStatus(url ? "Sheets enlazado" : "Local");
+}
+
+async function syncToCloud(silent = false) {
+  const url = localStorage.getItem(URL_KEY);
+  if (!url) { if (!silent) alert("Configura primero la URL de Google Apps Script en la pestaña Configuración."); return; }
+  setSyncStatus("Guardando...");
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      body: JSON.stringify(state)
+    });
+    const json = await res.json();
+    if (json.status === "ok") {
+      setSyncStatus("Sincronizado ✓");
+      if (!silent) alert("Datos guardados en Google Sheets correctamente.");
+    } else {
+      throw new Error(json.message || "Error");
+    }
+  } catch (e) {
+    setSyncStatus("Error sync");
+    if (!silent) alert("No se pudo conectar con Google Sheets: " + e.message);
+  }
+}
+
+async function syncFromCloud() {
+  const url = localStorage.getItem(URL_KEY);
+  if (!url) { alert("Configura primero la URL de Google Apps Script en la pestaña Configuración."); return; }
+  setSyncStatus("Cargando...");
+  try {
+    const res = await fetch(url);
+    const json = await res.json();
+    if (json.status === "ok" && json.data && json.data.retreats) {
+      state = json.data;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      setSyncStatus("Actualizado ✓");
+      alert("Datos cargados desde Google Sheets.");
+    } else if (json.status === "empty") {
+      setSyncStatus("Sheets vacío");
+      alert("La hoja de cálculo aún no tiene datos guardados.");
+    } else {
+      throw new Error(json.message || "Formato inválido");
+    }
+  } catch (e) {
+    setSyncStatus("Error carga");
+    alert("Error al leer Google Sheets: " + e.message);
+  }
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function switchRetreat(id) {
+  state.activeId = id;
+  saveLocal(false);
+}
+
+function createNewRetreat() {
+  const name = prompt("Nombre del nuevo retiro (ej. Retiro Cochabamba Feb 2027):");
+  if (!name) return;
+  const r = defaultRetreat(name.trim());
+  state.retreats.push(r);
+  state.activeId = r.id;
+  saveLocal();
+}
+
+function updateMeta() {
+  const r = current();
+  r.meta.name = document.getElementById("mName").value;
+  r.meta.city = document.getElementById("mCity").value;
+  r.meta.dates = document.getElementById("mDates").value;
+  r.meta.capacity = Number(document.getElementById("mCap").value) || 1;
+  r.meta.defaultPrice = Number(document.getElementById("mPrice").value) || 0;
+  recalculateWaitlist(r);
+  saveLocal();
+}
+
+function recalculateWaitlist(r) {
+  const cap = Number(r.meta.capacity) || 999;
+  r.participants.forEach((p, idx) => { p.waitlist = idx >= cap; });
+}
+
+function calcDuration(plan) {
+  const days = new Set();
+  let mins = 0;
+  plan.forEach(b => {
+    days.add(Number(b.day) || 1);
+    const [sh, sm] = (b.start || "00:00").split(":").map(Number);
+    const [eh, em] = (b.end || "00:00").split(":").map(Number);
+    const diff = (eh * 60 + em) - (sh * 60 + sm);
+    if (diff > 0) mins += diff;
+  });
+  return { days: days.size, hours: (mins / 60).toFixed(1) };
+}
+
+function addParticipant(e) {
+  e.preventDefault();
+  const r = current();
+  r.participants.push({
+    id: uid(),
+    name: document.getElementById("pName").value.trim(),
+    phone: document.getElementById("pPhone").value.trim(),
+    city: document.getElementById("pCity").value.trim(),
+    total: Number(document.getElementById("pTotal").value) || 0,
+    paid: Number(document.getElementById("pPaid").value) || 0,
+    method: document.getElementById("pMethod").value.trim(),
+    allergies: document.getElementById("pAllergies").value.trim(),
+    medical: document.getElementById("pMedical").value.trim(),
+    emergencyName: document.getElementById("pEmergName").value.trim(),
+    emergencyPhone: document.getElementById("pEmergPhone").value.trim(),
+    waitlist: false
+  });
+  recalculateWaitlist(r);
+  e.target.reset();
+  document.getElementById("pTotal").value = r.meta.defaultPrice || 0;
+  saveLocal();
+}
+
+function payMoreParticipant(id) {
+  const r = current();
+  const p = r.participants.find(x => x.id === id);
+  if (!p) return;
+  const saldo = Math.max(0, p.total - p.paid);
+  const add = Number(prompt(`Abono adicional para ${p.name} (Saldo actual: Bs ${saldo}):`, saldo));
+  if (!isNaN(add) && add > 0) {
+    p.paid += add;
+    saveLocal();
+  }
+}
+
+function openFiche(id) {
+  const p = current().participants.find(x => x.id === id);
+  if (!p) return;
+  const saldo = Math.max(0, p.total - p.paid);
+  document.getElementById("ficheContent").innerHTML = `
+    <h3>Ficha del Participante</h3>
+    <p><strong>${esc(p.name)}</strong> ${p.waitlist ? '<span class="badge b-warn">Lista de espera</span>' : '<span class="badge b-ok">Cupo confirmado</span>'}</p>
+    <p class="muted">Teléfono: ${esc(p.phone || "—")} · Ciudad: ${esc(p.city || "—")}</p>
+    <hr style="border:none;border-top:1px solid var(--line);">
+    <p><strong>Dieta / Alergias:</strong> ${esc(p.allergies || "Ninguna registrada")}</p>
+    <p><strong>Condición Médica / Medicación:</strong> ${esc(p.medical || "Ninguna registrada")}</p>
+    <p><strong>Contacto de Emergencia:</strong> ${esc(p.emergencyName || "—")} (${esc(p.emergencyPhone || "Sin teléfono")})</p>
+    <hr style="border:none;border-top:1px solid var(--line);">
+    <p><strong>Finanzas:</strong> Total Bs ${p.total} · Pagado Bs ${p.paid} · <strong>Saldo Bs ${saldo}</strong> (${esc(p.method || "Sin nota")})</p>
+    <div style="text-align:right; margin-top:14px;"><button onclick="closeModal()">Cerrar</button></div>
+  `;
+  document.getElementById("ficheModal").classList.add("open");
+}
+
+function closeModal() { document.getElementById("ficheModal").classList.remove("open"); }
+
+function delItem(listName, id) {
+  if (!confirm("¿Eliminar este registro?")) return;
+  const r = current();
+  r[listName] = r[listName].filter(x => x.id !== id);
+  if (listName === "participants") recalculateWaitlist(r);
+  saveLocal();
+}
+
+function addExpense(e) {
+  e.preventDefault();
+  current().expenses.push({
+    id: uid(),
+    category: document.getElementById("eCat").value,
+    subType: document.getElementById("eSub").value,
+    concept: document.getElementById("eConcept").value.trim(),
+    vendor: document.getElementById("eVendor").value.trim(),
+    amount: Number(document.getElementById("eAmount").value) || 0,
+    paid: Number(document.getElementById("ePaid").value) || 0,
+    notes: document.getElementById("eNotes").value.trim()
+  });
+  e.target.reset();
+  saveLocal();
+}
+
+function payExpense(id) {
+  const x = current().expenses.find(i => i.id === id);
+  if (!x) return;
+  const saldo = Math.max(0, x.amount - x.paid);
+  const add = Number(prompt(`Pago adicional a ${x.concept} (Saldo: Bs ${saldo}):`, saldo));
+  if (!isNaN(add) && add > 0) { x.paid += add; saveLocal(); }
+}
+
+function addAssistant(e) {
+  e.preventDefault();
+  current().assistants.push({
+    id: uid(),
+    name: document.getElementById("aName").value.trim(),
+    role: document.getElementById("aRole").value,
+    phone: document.getElementById("aPhone").value.trim(),
+    tasks: document.getElementById("aTasks").value.trim(),
+    fee: Number(document.getElementById("aFee").value) || 0,
+    perDiem: Number(document.getElementById("aPerDiem").value) || 0,
+    paid: Number(document.getElementById("aPaid").value) || 0
+  });
+  e.target.reset();
+  saveLocal();
+}
+
+function payAssistant(id) {
+  const a = current().assistants.find(i => i.id === id);
+  if (!a) return;
+  const saldo = Math.max(0, (a.fee + a.perDiem) - a.paid);
+  const add = Number(prompt(`Pago adicional a ${a.name} (Saldo: Bs ${saldo}):`, saldo));
+  if (!isNaN(add) && add > 0) { a.paid += add; saveLocal(); }
+}
+
+function addCheckItem(e) {
+  e.preventDefault();
+  current().checklist.push({
+    id: uid(),
+    name: document.getElementById("cName").value.trim(),
+    type: document.getElementById("cType").value,
+    owner: document.getElementById("cOwner").value.trim(),
+    done: false
+  });
+  e.target.reset();
+  saveLocal();
+}
+
+function toggleCheck(id) {
+  const c = current().checklist.find(i => i.id === id);
+  if (c) { c.done = !c.done; saveLocal(); }
+}
+
+function addPlanBlock(e) {
+  e.preventDefault();
+  current().plan.push({
+    id: uid(),
+    day: Number(document.getElementById("plDay").value) || 1,
+    start: document.getElementById("plStart").value,
+    end: document.getElementById("plEnd").value,
+    title: document.getElementById("plTitle").value.trim(),
+    notes: document.getElementById("plNotes").value.trim()
+  });
+  current().plan.sort((a,b) => a.day - b.day || a.start.localeCompare(b.start));
+  document.getElementById("plTitle").value = "";
+  document.getElementById("plNotes").value = "";
+  saveLocal();
+}
+
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+
+function renderAll() {
+  const r = current();
+  // Selector de retiros
+  const sel = document.getElementById("retreatSelect");
+  sel.innerHTML = state.retreats.map(it => `<option value="${it.id}" ${it.id===r.id?"selected":""}>${esc(it.meta.name)}</option>`).join("");
+
+  document.getElementById("mName").value = r.meta.name || "";
+  document.getElementById("mCity").value = r.meta.city || "";
+  document.getElementById("mDates").value = r.meta.dates || "";
+  document.getElementById("mCap").value = r.meta.capacity || 25;
+  document.getElementById("mPrice").value = r.meta.defaultPrice || 0;
+  if (!document.getElementById("pTotal").value) document.getElementById("pTotal").value = r.meta.defaultPrice || 0;
+
+  const dur = calcDuration(r.plan);
+  document.getElementById("headerMeta").textContent = `${r.meta.city || "Sin ciudad"} · ${r.meta.dates || "Sin fecha"} · ${dur.days} día(s) / ${dur.hours} hrs`;
+  document.getElementById("autoDurationSummary").textContent = `Duración calculada automáticamente desde la agenda: ${dur.days} día(s) y ${dur.hours} horas totales.`;
+
+  // Cálculos financieros (solo confirmados cuentan en ingreso proyectado principal)
+  const confirmed = r.participants.filter(p => !p.waitlist);
+  const waitlist = r.participants.filter(p => p.waitlist);
+  const incCollected = r.participants.reduce((s, p) => s + (Number(p.paid) || 0), 0);
+  const incProjected = confirmed.reduce((s, p) => s + (Number(p.total) || 0), 0);
+  const incPending = confirmed.reduce((s, p) => s + Math.max(0, (Number(p.total)||0) - (Number(p.paid)||0)), 0);
+
+  const expTotal = r.expenses.reduce((s, x) => s + (Number(x.amount)||0), 0)
+                 + r.assistants.reduce((s, a) => s + (Number(a.fee)||0) + (Number(a.perDiem)||0), 0);
+  const expPaid = r.expenses.reduce((s, x) => s + (Number(x.paid)||0), 0)
+                + r.assistants.reduce((s, a) => s + (Number(a.paid)||0), 0);
+  const netReal = incCollected - expPaid;
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="card"><div class="kpi-title">Cupos Ocupados</div><div class="kpi-val">${confirmed.length} / ${r.meta.capacity}</div><div class="kpi-sub">${waitlist.length} en lista de espera</div></div>
+    <div class="card"><div class="kpi-title">Ingresos Cobrados</div><div class="kpi-val" style="color:var(--green);">Bs ${incCollected.toFixed(0)}</div><div class="kpi-sub">Por cobrar: Bs ${incPending.toFixed(0)} (Proy: Bs ${incProjected.toFixed(0)})</div></div>
+    <div class="card"><div class="kpi-title">Egresos Totales</div><div class="kpi-val" style="color:var(--amber);">Bs ${expTotal.toFixed(0)}</div><div class="kpi-sub">Pagado: Bs ${expPaid.toFixed(0)} · Pendiente: Bs ${(expTotal-expPaid).toFixed(0)}</div></div>
+    <div class="card"><div class="kpi-title">Caja Neta Actual</div><div class="kpi-val" style="color:${netReal>=0?'var(--green)':'var(--red)'};">Bs ${netReal.toFixed(0)}</div><div class="kpi-sub">Balance proyectado: Bs ${(incProjected-expTotal).toFixed(0)}</div></div>
+  `;
+
+  // Alertas médicas en resumen
+  const healthList = r.participants.filter(p => p.allergies || p.medical);
+  document.getElementById("healthAlertsList").innerHTML = healthList.length
+    ? healthList.map(p => `<div style="margin-bottom:6px;"><strong>${esc(p.name)}:</strong> ${esc([p.allergies, p.medical].filter(Boolean).join(" | "))}</div>`).join("")
+    : "Sin alertas médicas ni restricciones alimentarias registradas.";
+
+  // Desglose por categoría
+  const cats = {};
+  r.expenses.forEach(x => { cats[x.category] = (cats[x.category] || 0) + (Number(x.amount) || 0); });
+  const teamSum = r.assistants.reduce((s, a) => s + (Number(a.fee)||0) + (Number(a.perDiem)||0), 0);
+  if (teamSum > 0) cats["Equipo (Honorarios + Viáticos)"] = teamSum;
+  document.getElementById("categoryBreakdown").innerHTML = Object.keys(cats).length
+    ? Object.entries(cats).map(([k, v]) => `<div class="chk-row"><span>${esc(k)}</span><strong>Bs ${v.toFixed(2)}</strong></div>`).join("")
+    : '<span class="muted">Aún no hay egresos registrados.</span>';
+
+  renderParticipants();
+  renderExpenses();
+  renderAssistants();
+  renderChecklist();
+  renderPlan();
+}
+
+function renderParticipants() {
+  const r = current();
+  const filter = document.getElementById("pFilter").value;
+  const wlCount = r.participants.filter(p => p.waitlist).length;
+  const wb = document.getElementById("waitlistBanner");
+  if (wlCount > 0) {
+    wb.style.display = "block";
+    wb.textContent = `Cupo máximo (${r.meta.capacity}) alcanzado: hay ${wlCount} persona(s) en lista de espera.`;
+  } else {
+    wb.style.display = "none";
+  }
+
+  let list = r.participants;
+  if (filter === "confirmed") list = list.filter(p => !p.waitlist);
+  if (filter === "waitlist") list = list.filter(p => p.waitlist);
+  if (filter === "pending") list = list.filter(p => (p.total - p.paid) > 0);
+  if (filter === "health") list = list.filter(p => p.allergies || p.medical);
+
+  document.getElementById("pTable").innerHTML = list.map(p => {
+    const saldo = Math.max(0, p.total - p.paid);
+    const hasHealth = p.allergies || p.medical;
+    return `<tr>
+      <td><strong>${esc(p.name)}</strong><div class="muted">${esc(p.phone)} · ${esc(p.city)}</div></td>
+      <td>${p.waitlist ? '<span class="badge b-warn">Lista espera</span>' : '<span class="badge b-ok">Confirmado</span>'}</td>
+      <td>Pagado: <strong>Bs ${p.paid}</strong> / ${p.total}<br>${saldo > 0 ? `<span class="badge b-bad">Debe Bs ${saldo}</span>` : '<span class="badge b-ok">Completo</span>'}</td>
+      <td>${hasHealth ? `<span class="badge b-warn">Alerta salud/dieta</span>` : '<span class="muted">Sin alertas</span>'}<div class="muted">Emerg: ${esc(p.emergencyName || "—")} ${esc(p.emergencyPhone || "")}</div></td>
+      <td class="row-actions">
+        <button class="sec sm" onclick="openFiche('${p.id}')">Ficha</button>
+        ${saldo > 0 ? `<button class="sm" onclick="payMoreParticipant('${p.id}')">+ Abono</button>` : ""}
+        <button class="danger sm" onclick="delItem('participants','${p.id}')">×</button>
+      </td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="5" class="muted">No hay participantes en esta vista.</td></tr>';
+}
+
+function renderExpenses() {
+  document.getElementById("eTable").innerHTML = current().expenses.map(x => {
+    const saldo = Math.max(0, x.amount - x.paid);
+    return `<tr>
+      <td><strong>${esc(x.category)}</strong><div class="muted">${esc(x.subType)}</div></td>
+      <td>${esc(x.concept)}<div class="muted">${esc(x.vendor)} ${x.notes ? "· " + esc(x.notes) : ""}</div></td>
+      <td>Total: <strong>Bs ${x.amount}</strong><br>${saldo > 0 ? `<span class="badge b-warn">Saldo Bs ${saldo}</span>` : '<span class="badge b-ok">Pagado</span>'}</td>
+      <td class="row-actions">
+        ${saldo > 0 ? `<button class="sm" onclick="payExpense('${x.id}')">Pagar</button>` : ""}
+        <button class="danger sm" onclick="delItem('expenses','${x.id}')">×</button>
+      </td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="4" class="muted">Sin gastos registrados.</td></tr>';
+}
+
+function renderAssistants() {
+  document.getElementById("aTable").innerHTML = current().assistants.map(a => {
+    const total = (Number(a.fee)||0) + (Number(a.perDiem)||0);
+    const saldo = Math.max(0, total - (Number(a.paid)||0));
+    return `<tr>
+      <td><strong>${esc(a.name)}</strong><div class="muted">${esc(a.phone)}</div></td>
+      <td><span class="badge b-info">${esc(a.role)}</span><div class="muted">${esc(a.tasks)}</div></td>
+      <td>Hon: Bs ${a.fee} + Viát: Bs ${a.perDiem} = <strong>Bs ${total}</strong><br>${saldo > 0 ? `<span class="badge b-warn">Saldo Bs ${saldo}</span>` : '<span class="badge b-ok">Saldado</span>'}</td>
+      <td class="row-actions">
+        ${saldo > 0 ? `<button class="sm" onclick="payAssistant('${a.id}')">Pagar</button>` : ""}
+        <button class="danger sm" onclick="delItem('assistants','${a.id}')">×</button>
+      </td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="4" class="muted">Sin equipo registrado.</td></tr>';
+}
+
+function renderChecklist() {
+  document.getElementById("checkListContainer").innerHTML = current().checklist.map(c => `
+    <div class="chk-row ${c.done ? 'done' : ''}">
+      <label style="flex-direction:row; align-items:center; gap:8px; cursor:pointer; color:var(--ink);">
+        <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleCheck('${c.id}')">
+        <span><strong>${esc(c.name)}</strong> <small class="muted">(${esc(c.type)} · ${esc(c.owner || "Sin asignar")})</small></span>
+      </label>
+      <button class="danger sm" onclick="delItem('checklist','${c.id}')">×</button>
+    </div>
+  `).join("") || '<div class="muted">Lista vacía.</div>';
+}
+
+function renderPlan() {
+  const plan = current().plan;
+  const dur = calcDuration(plan);
+  document.getElementById("planSummary").textContent = `Total calculado: ${dur.days} día(s) de retiro · ${dur.hours} horas programadas en ${plan.length} bloque(s).`;
+  document.getElementById("planList").innerHTML = plan.map(b => `
+    <div class="chk-row">
+      <div>
+        <span class="badge b-info">Día ${b.day} · ${esc(b.start)} - ${esc(b.end)}</span>
+        <strong style="margin-left:6px;">${esc(b.title)}</strong>
+        <div class="muted">${esc(b.notes)}</div>
+      </div>
+      <button class="danger sm" onclick="delItem('plan','${b.id}')">×</button>
+    </div>
+  `).join("") || '<div class="muted">Agrega bloques horarios para armar el cronograma y calcular las horas automáticamente.</div>';
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "retiros_abuela_carmina_respaldo.json";
+  a.click();
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed.retreats) { state = parsed; saveLocal(); alert("Respaldo importado."); }
+    } catch(err) { alert("Archivo JSON inválido."); }
+  };
+  reader.readAsText(file);
+}
+
+function loadSampleData() {
+  const r = current();
+  r.meta = { name: "Retiro de los Elementos — Samaipata", city: "Samaipata", dates: "20-22 Feb 2027", capacity: 18, defaultPrice: 900 };
+  r.participants = [
+    { id: uid(), name: "Valeria Mendoza", phone: "71234567", city: "Santa Cruz", total: 900, paid: 900, method: "QR", allergies: "Vegetariana", medical: "Ninguna", emergencyName: "Carlos Mendoza", emergencyPhone: "70011223", waitlist: false },
+    { id: uid(), name: "Jorge Luis Arce", phone: "76543210", city: "Cochabamba", total: 900, paid: 450, method: "Transferencia", allergies: "Alergia a nueces", medical: "Usa inhalador leve", emergencyName: "Ana Arce", emergencyPhone: "72233445", waitlist: false }
+  ];
+  r.expenses = [
+    { id: uid(), category: "Alquiler del local", subType: "General", concept: "Cabañas y espacio ceremonial (3 días)", vendor: "Finca El Mirador", amount: 3500, paid: 2000, notes: "Saldo al llegar" },
+    { id: uid(), category: "Materiales e insumos", subType: "Leña / Carbón", concept: "12 cargas de leña seca + 8 bidones agua", vendor: "Don Pedro", amount: 680, paid: 680, notes: "" }
+  ];
+  r.assistants = [
+    { id: uid(), name: "Mateo Rojas", role: "Hombre de Fuego", phone: "75544332", tasks: "Fuego continuo 48h", fee: 800, perDiem: 250, paid: 500 },
+    { id: uid(), name: "Lucía Fernández", role: "Sahumador/a", phone: "78899001", tasks: "Apertura, limpiezas y altar", fee: 600, perDiem: 200, paid: 800 }
+  ];
+  r.plan = [
+    { id: uid(), day: 1, start: "16:00", end: "20:00", title: "Recepción y Encendido del Fuego", notes: "Abuela Carmiña y Hombre de Fuego" },
+    { id: uid(), day: 2, start: "06:00", end: "13:00", title: "Ceremonia de Tierra y Agua", notes: "Todo el equipo" }
+  ];
+  saveLocal();
+}
+
+init();
+</script>
+</body>
+</html>
