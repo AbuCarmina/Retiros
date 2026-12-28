@@ -85,11 +85,10 @@
     </div>
     <div class="row-flex">
       <span id="syncStatus" class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">Listo</span>
-      <button id="btnAdminLogin" class="btn btn-outline btn-sm" onclick="openLogin()">Acceso Encargado</button>
-      <button id="btnAdminLogout" class="btn btn-outline btn-sm hidden" onclick="logoutAdmin()">Salir a Vista Pública</button>
+      <button type="button" id="btnAdminLogin" class="btn btn-outline btn-sm" onclick="openLogin()">Acceso Encargado</button>
+      <button type="button" id="btnAdminLogout" class="btn btn-outline btn-sm hidden" onclick="logoutAdmin()">Salir a Vista Pública</button>
     </div>
   </div>
-  <!-- Barra de Elementos: Agua, Aire, Fuego, Tierra y Éter al final -->
   <div class="elements-bar">
     <div class="el-item" title="Agua">
       <svg viewBox="0 0 24 24" stroke="#93C5FD"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
@@ -179,9 +178,9 @@
           <span id="retreatStatusBadge" class="badge"></span>
         </div>
         <div class="row-flex">
-          <button class="btn btn-sm" onclick="openRetreatModal(false)">+ Nuevo Retiro</button>
-          <button id="btnEditRetreat" class="btn btn-ghost btn-sm" onclick="openRetreatModal(true)">Editar / Estado</button>
-          <button class="btn btn-sage btn-sm" onclick="syncToCloud(false)">Guardar en Sheets</button>
+          <button type="button" class="btn btn-sm" onclick="openRetreatModal(false)">+ Nuevo Retiro</button>
+          <button type="button" id="btnEditRetreat" class="btn btn-ghost btn-sm" onclick="openRetreatModal(true)">Editar / Estado</button>
+          <button type="button" class="btn btn-sage btn-sm" onclick="syncToCloud(false)">Guardar en Sheets</button>
         </div>
       </div>
     </div>
@@ -189,18 +188,18 @@
     <div id="emptyAdminBanner" class="card hidden" style="text-align:center; padding:28px;">
       <h3>Aún no hay Retiros ni Talleres registrados</h3>
       <p class="muted">Haz clic en <strong>+ Nuevo Retiro</strong> para crear el primer encuentro real de la Abuela Carmiña.</p>
-      <button class="btn" onclick="openRetreatModal(false)">+ Crear Primer Retiro / Taller</button>
+      <button type="button" class="btn" onclick="openRetreatModal(false)">+ Crear Primer Retiro / Taller</button>
     </div>
 
     <div id="adminWorkspace">
       <nav>
-        <button class="active" onclick="showTab('tabPart', this)">Participantes</button>
-        <button onclick="showTab('tabFormacion', this)">Ruta Sahumadores (Histórico)</button>
-        <button onclick="showTab('tabFin', this)">Finanzas y Proveedores</button>
-        <button onclick="showTab('tabTeam', this)">Equipo</button>
-        <button onclick="showTab('tabInv', this)">Materiales e Inventario</button>
-        <button onclick="showTab('tabPlan', this)">Plan Flexible</button>
-        <button onclick="showTab('tabCfg', this)">Configuración</button>
+        <button type="button" class="active" onclick="showTab('tabPart', this)">Participantes</button>
+        <button type="button" onclick="showTab('tabFormacion', this)">Ruta Sahumadores (Histórico)</button>
+        <button type="button" onclick="showTab('tabFin', this)">Finanzas y Proveedores</button>
+        <button type="button" onclick="showTab('tabTeam', this)">Equipo</button>
+        <button type="button" onclick="showTab('tabInv', this)">Materiales e Inventario</button>
+        <button type="button" onclick="showTab('tabPlan', this)">Plan Flexible</button>
+        <button type="button" onclick="showTab('tabCfg', this)">Configuración</button>
       </nav>
 
       <!-- PARTICIPANTES -->
@@ -209,7 +208,7 @@
         <div class="card">
           <div class="row-flex" style="justify-content:space-between; margin-bottom:12px;">
             <h3>Lista de Participantes del Retiro</h3>
-            <button class="btn btn-sm" onclick="addManualParticipant()">+ Inscribir Manual</button>
+            <button type="button" class="btn btn-sm" onclick="addManualParticipant()">+ Inscribir Manual</button>
           </div>
           <div style="overflow-x:auto;">
             <table>
@@ -331,10 +330,10 @@
             </label>
           </div>
           <div class="row-flex" style="margin-top:14px;">
-            <button class="btn" onclick="syncFromCloud()">Cargar desde Sheets</button>
-            <button class="btn btn-sage" onclick="syncToCloud(false)">Subir todo a Sheets</button>
-            <button class="btn btn-ghost" onclick="exportJSON()">Respaldo JSON</button>
-            <button class="btn btn-danger" onclick="clearAllLocalAndCloud()">Vaciar Base de Datos (Dejar en Blanco)</button>
+            <button type="button" class="btn" onclick="syncFromCloud()">Cargar desde Sheets</button>
+            <button type="button" class="btn btn-sage" onclick="syncToCloud(false)">Subir todo a Sheets</button>
+            <button type="button" class="btn btn-ghost" onclick="exportJSON()">Respaldo JSON</button>
+            <button type="button" class="btn btn-danger" onclick="clearAllLocalAndCloud()">Vaciar Base de Datos (Dejar en Blanco)</button>
           </div>
         </div>
       </section>
@@ -349,8 +348,8 @@
     <p class="muted">Ingresa la contraseña para gestionar retiros, pagos y logística.</p>
     <input id="loginPass" type="password" placeholder="Contraseña" style="width:100%;margin-bottom:12px;" onkeydown="if(event.key==='Enter')checkLogin()">
     <div class="row-flex" style="justify-content:flex-end;">
-      <button class="btn btn-ghost" onclick="closeModal('loginModal')">Cancelar</button>
-      <button class="btn" onclick="checkLogin()">Entrar</button>
+      <button type="button" class="btn btn-ghost" onclick="closeModal('loginModal')">Cancelar</button>
+      <button type="button" class="btn" onclick="checkLogin()">Entrar</button>
     </div>
   </div>
 </div>
@@ -383,15 +382,15 @@
       <label>Cupo máximo<input id="rCap" type="number" min="1" value="20"></label>
     </div>
     <div class="row-flex" style="justify-content:flex-end; margin-top:14px;">
-      <button class="btn btn-ghost" onclick="closeModal('retreatModal')">Cancelar</button>
-      <button class="btn" onclick="saveRetreatModal()">Guardar Retiro</button>
+      <button type="button" class="btn btn-ghost" onclick="closeModal('retreatModal')">Cancelar</button>
+      <button type="button" class="btn" onclick="saveRetreatModal()">Guardar Retiro</button>
     </div>
   </div>
 </div>
 
 <script>
 const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzQx0XkOPPz4UI2XpXGtisHXS6jqyfVmWb7psG6jGl_PftEN-xcgp-MZpmNZV8Qn4ib/exec";
-const STORAGE_KEY = "abuela_carmina_v6_clean";
+const STORAGE_KEY = "abuela_carmina_v7_clean";
 let isEditingRetreat = false;
 
 let state = {
@@ -412,6 +411,19 @@ function getDiet(p) {
   return "Omnívora";
 }
 
+function normalizeState() {
+  if (!Array.isArray(state.retreats)) state.retreats = [];
+  state.retreats.forEach(r => {
+    if (typeof r.active === "undefined") r.active = true;
+    if (!r.element) r.element = "Integral";
+    if (!Array.isArray(r.participants)) r.participants = [];
+    if (!Array.isArray(r.expenses)) r.expenses = [];
+    if (!Array.isArray(r.team)) r.team = [];
+    if (!Array.isArray(r.checklist)) r.checklist = [];
+    if (!Array.isArray(r.plan)) r.plan = [];
+  });
+}
+
 function init() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
@@ -421,7 +433,7 @@ function init() {
       if (!state.sheetsUrl) state.sheetsUrl = DEFAULT_SHEETS_URL;
     } catch (e) {}
   }
-  state.retreats.forEach(r => { if (typeof r.active === "undefined") r.active = true; if (!r.element) r.element = "Integral"; });
+  normalizeState();
   renderAll();
   syncFromCloud(true);
 }
@@ -432,12 +444,14 @@ function current() {
 }
 
 function saveState(pushCloud = true) {
+  normalizeState();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   renderAll();
   if (pushCloud && state.sheetsUrl) syncToCloud(true);
 }
 
 function renderAll() {
+  normalizeState();
   const activeRetreats = state.retreats.filter(r => r.active);
   const pubSel = document.getElementById("pubRetreatSelect");
   const noAlert = document.getElementById("noActiveAlert");
@@ -555,9 +569,9 @@ function renderParticipants() {
       <td><small>${p.emergName}<br>${p.emergPhone}</small></td>
       <td><span class="badge ${p.waitlist ? 'b-warn' : 'b-ok'}">${p.waitlist ? 'Lista Espera' : 'Confirmado'}</span></td>
       <td class="row-flex">
-        <a class="btn btn-sage btn-sm" style="text-decoration:none;" target="_blank" href="https://wa.me/591${p.phone.replace(/\D/g,'')}?text=${waText}">WhatsApp</a>
-        <button class="btn btn-ghost btn-sm" onclick="togglePayment(${i})">${paid ? 'Marcar Pendiente' : 'Confirmar Pago'}</button>
-        <button class="btn btn-danger btn-sm" onclick="delItem('participants',${i})">✕</button>
+        <a class="btn btn-sage btn-sm" style="text-decoration:none;" target="_blank" href="https://wa.me/591${String(p.phone || '').replace(/\D/g,'')}?text=${waText}">WhatsApp</a>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="togglePayment(${i})">${paid ? 'Marcar Pendiente' : 'Confirmar Pago'}</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="delItem('participants',${i})">✕</button>
       </td>
     </tr>`;
   }).join("") || `<tr><td colspan="7" class="muted">Aún no hay participantes registrados en este retiro.</td></tr>`;
@@ -567,8 +581,9 @@ function renderFormacion() {
   const map = {};
   const reqElements = ["Agua", "Aire", "Fuego", "Tierra", "Éter"];
   state.retreats.forEach(r => {
-    r.participants.forEach(p => {
-      const key = p.name.trim().toLowerCase();
+    (r.participants || []).forEach(p => {
+      const key = String(p.name || "").trim().toLowerCase();
+      if (!key) return;
       if (!map[key]) map[key] = { name: p.name.trim(), retreats: [], elements: new Set() };
       map[key].retreats.push(r.name);
       if (reqElements.includes(r.element)) map[key].elements.add(r.element);
@@ -604,7 +619,7 @@ function renderFinances() {
   document.getElementById("expTable").innerHTML = r.expenses.map((e, i) => `<tr>
     <td>${e.cat}</td><td>${e.desc}</td><td>Bs ${e.amount}</td>
     <td><span class="badge ${e.status==='Pagado'?'b-ok':'b-warn'}">${e.status}</span></td>
-    <td><button class="btn btn-danger btn-sm" onclick="delItem('expenses',${i})">✕</button></td>
+    <td><button type="button" class="btn btn-danger btn-sm" onclick="delItem('expenses',${i})">✕</button></td>
   </tr>`).join("") || `<tr><td colspan="5" class="muted">Sin gastos registrados.</td></tr>`;
 }
 
@@ -614,7 +629,7 @@ function renderTeam() {
   document.getElementById("teamTable").innerHTML = r.team.map((t, i) => `<tr>
     <td><strong>${t.name}</strong></td><td>${t.role}</td><td>Bs ${t.fee}</td><td>Bs ${t.viatic}</td>
     <td><strong>Bs ${(Number(t.fee)||0)+(Number(t.viatic)||0)}</strong></td>
-    <td><button class="btn btn-danger btn-sm" onclick="delItem('team',${i})">✕</button></td>
+    <td><button type="button" class="btn btn-danger btn-sm" onclick="delItem('team',${i})">✕</button></td>
   </tr>`).join("") || `<tr><td colspan="6" class="muted">Sin integrantes registrados.</td></tr>`;
 }
 
@@ -627,7 +642,7 @@ function renderChecklist() {
         <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleChk(${i})">
         <span style="${c.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${c.text}</span>
       </label>
-      <button class="btn btn-danger btn-sm" onclick="delItem('checklist',${i})">✕</button>
+      <button type="button" class="btn btn-danger btn-sm" onclick="delItem('checklist',${i})">✕</button>
     </div>
   `).join("") || `<p class="muted">Lista vacía.</p>`;
 }
@@ -637,7 +652,7 @@ function renderPlan() {
   if (!r) return;
   document.getElementById("planTable").innerHTML = r.plan.map((p, i) => `<tr>
     <td><strong>${p.day}</strong></td><td>${p.moment}</td><td>${p.activity}</td>
-    <td><button class="btn btn-danger btn-sm" onclick="delItem('plan',${i})">✕</button></td>
+    <td><button type="button" class="btn btn-danger btn-sm" onclick="delItem('plan',${i})">✕</button></td>
   </tr>`).join("") || `<tr><td colspan="4" class="muted">Sin momentos registrados.</td></tr>`;
 }
 
@@ -646,10 +661,8 @@ function addManualParticipant() {
   const name = prompt("Nombre completo del participante:");
   if (!name) return;
   const phone = prompt("WhatsApp:") || "";
-  const isVeg = confirm("¿Prefiere alimentación VEGETARIANA?
-(Aceptar = Vegetariana / Cancelar = Omnívora)");
-  const paidFull = confirm("¿Ya realizó el PAGO ÚNICO completo?
-(Aceptar = Pagado / Cancelar = Pendiente)");
+  const isVeg = confirm("¿Prefiere alimentación VEGETARIANA?\n(Aceptar = Vegetariana / Cancelar = Omnívora)");
+  const paidFull = confirm("¿Ya realizó el PAGO ÚNICO completo?\n(Aceptar = Pagado / Cancelar = Pendiente)");
   current().participants.push({
     id: "p" + Date.now(), name: name.trim(), phone, city: "",
     diet: isVeg ? "Vegetariana" : "Omnívora",
@@ -769,6 +782,7 @@ function clearAllLocalAndCloud() {
   state.activeId = "";
   localStorage.removeItem("abuela_carmina_v4");
   localStorage.removeItem("abuela_carmina_v5");
+  localStorage.removeItem("abuela_carmina_v6_clean");
   saveState(true);
   alert("Base de datos vaciada. Ya puedes crear el primer retiro oficial.");
 }
@@ -785,13 +799,26 @@ function showTab(id, btn) {
   btn.classList.add("active");
 }
 
-function openLogin() { document.getElementById("loginModal").style.display = "flex"; }
-function closeModal(id) { document.getElementById(id).style.display = "none"; }
+function openLogin() {
+  const m = document.getElementById("loginModal");
+  if (m) {
+    m.style.display = "flex";
+    const inp = document.getElementById("loginPass");
+    if (inp) setTimeout(() => inp.focus(), 50);
+  }
+}
+
+function closeModal(id) {
+  const m = document.getElementById(id);
+  if (m) m.style.display = "none";
+}
 
 function checkLogin() {
-  if (document.getElementById("loginPass").value === state.adminPass) {
+  const inp = document.getElementById("loginPass");
+  const expected = state.adminPass || "carmina2026";
+  if (inp && inp.value === expected) {
     closeModal("loginModal");
-    document.getElementById("loginPass").value = "";
+    inp.value = "";
     document.getElementById("publicView").classList.add("hidden");
     document.getElementById("adminView").classList.remove("hidden");
     document.getElementById("btnAdminLogin").classList.add("hidden");
@@ -845,6 +872,7 @@ async function syncFromCloud(silent = false) {
     const json = JSON.parse(await res.text());
     if (json.status === "ok" && json.data && Array.isArray(json.data.retreats)) {
       state = { ...state, ...json.data };
+      normalizeState();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
       document.getElementById("syncStatus").textContent = "Actualizado ✓";
