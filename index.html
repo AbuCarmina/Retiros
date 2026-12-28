@@ -80,7 +80,7 @@
       <img src="icon-app.png" alt="Logo" onerror="this.style.display='none'">
       <div>
         <div class="brand-title">Abuela 🔥 Carmiña</div>
-        <div class="brand-sub">Talleres y Retiros de los Elementos · Formación de Sahumadores</div>
+        <div class="brand-sub">Escuela y Retiros de los Elementos · Formación de Sahumadores</div>
       </div>
     </div>
     <div class="row-flex">
@@ -119,9 +119,9 @@
   <div id="publicView">
     <div class="card">
       <h2>Inscripción a Retiro / Taller</h2>
-      <p class="muted">Selecciona el encuentro activo, completa tus datos personales y de cuidado físico para reservar tu espacio.</p>
-      <div id="noActiveAlert" class="badge b-warn hidden" style="padding:10px;border-radius:8px;display:block;margin-bottom:12px;">
-        Actualmente no hay retiros activos abiertos a inscripción. Consulta pronto las próximas fechas.
+      <p class="muted">Selecciona el encuentro activo, completa tus datos y confirma tu aporte único para reservar tu lugar.</p>
+      <div id="noActiveAlert" class="badge b-warn hidden" style="padding:12px;border-radius:8px;display:block;margin-bottom:12px;">
+        Actualmente no hay retiros o talleres activos abiertos a inscripción. Consulta pronto las próximas fechas.
       </div>
       <form id="publicForm" onsubmit="submitPublicRegistration(event)">
         <div class="grid">
@@ -132,21 +132,30 @@
           <label>Nombre completo *<input id="pubName" required placeholder="Ej. Ana María López"></label>
           <label>Teléfono / WhatsApp *<input id="pubPhone" required placeholder="Ej. 70012345"></label>
           <label>Ciudad de procedencia<input id="pubCity" placeholder="Ej. Santa Cruz"></label>
-          <label>Abono inicial realizado (Bs)<input id="pubPaid" type="number" min="0" step="1" value="0"></label>
-          <label>Alergias o alimentación especial<input id="pubAllergies" placeholder="Vegetariana, celíaca, alergia a... o Ninguna"></label>
-          <label>Condición médica o medicación<input id="pubMedical" placeholder="Asma, presión, etc. o Ninguna"></label>
+          <label>Tipo de alimentación *
+            <select id="pubDiet" required>
+              <option value="Omnívora">Omnívora</option>
+              <option value="Vegetariana">Vegetariana</option>
+            </select>
+          </label>
           <label>Contacto de emergencia (Nombre) *<input id="pubEmergName" required placeholder="Familiar o persona cercana"></label>
           <label>Teléfono de emergencia *<input id="pubEmergPhone" required placeholder="Número disponible"></label>
+          <label style="grid-column: 1 / -1;">Estado del aporte único *
+            <select id="pubPaidStatus" required>
+              <option value="true">Ya realicé el pago total (100% del aporte)</option>
+              <option value="false">Aún pendiente de realizar la transferencia</option>
+            </select>
+          </label>
         </div>
 
         <div class="qr-box">
           <img src="qr-bisa.png" alt="QR Pago Banco BISA" onerror="this.style.display='none'">
           <div>
-            <strong>Intercambio Energético · Datos de Transferencia</strong>
+            <strong>Intercambio Energético (Pago Único) · Datos de Transferencia</strong>
             <div class="muted" style="margin-top:4px;">
               Banco: <strong>Banco BISA</strong> · Cuenta: <strong>1127522401</strong><br>
               Titular: <strong>María del Carmen Salvatierra Justiniano</strong><br>
-              <em>Si ya realizaste tu transferencia o pago QR, registra el monto abonado arriba.</em>
+              <em>La inscripción se confirma con el pago único total (no se aceptan abonos parciales ni cuotas).</em>
             </div>
           </div>
         </div>
@@ -171,156 +180,165 @@
         </div>
         <div class="row-flex">
           <button class="btn btn-sm" onclick="openRetreatModal(false)">+ Nuevo Retiro</button>
-          <button class="btn btn-ghost btn-sm" onclick="openRetreatModal(true)">Editar / Estado</button>
+          <button id="btnEditRetreat" class="btn btn-ghost btn-sm" onclick="openRetreatModal(true)">Editar / Estado</button>
           <button class="btn btn-sage btn-sm" onclick="syncToCloud(false)">Guardar en Sheets</button>
         </div>
       </div>
     </div>
 
-    <nav>
-      <button class="active" onclick="showTab('tabPart', this)">Participantes y Salud</button>
-      <button onclick="showTab('tabFormacion', this)">Ruta Sahumadores (Histórico)</button>
-      <button onclick="showTab('tabFin', this)">Finanzas y Proveedores</button>
-      <button onclick="showTab('tabTeam', this)">Equipo</button>
-      <button onclick="showTab('tabInv', this)">Materiales e Inventario</button>
-      <button onclick="showTab('tabPlan', this)">Plan Flexible</button>
-      <button onclick="showTab('tabCfg', this)">Configuración</button>
-    </nav>
+    <div id="emptyAdminBanner" class="card hidden" style="text-align:center; padding:28px;">
+      <h3>Aún no hay Retiros ni Talleres registrados</h3>
+      <p class="muted">Haz clic en <strong>+ Nuevo Retiro</strong> para crear el primer encuentro real de la Abuela Carmiña.</p>
+      <button class="btn" onclick="openRetreatModal(false)">+ Crear Primer Retiro / Taller</button>
+    </div>
 
-    <!-- PARTICIPANTES -->
-    <section id="tabPart" class="section active">
-      <div class="kpi-grid" id="partKpis"></div>
-      <div class="card">
-        <div class="row-flex" style="justify-content:space-between; margin-bottom:12px;">
-          <h3>Lista de Participantes del Retiro</h3>
-          <button class="btn btn-sm" onclick="addManualParticipant()">+ Inscribir Manual</button>
+    <div id="adminWorkspace">
+      <nav>
+        <button class="active" onclick="showTab('tabPart', this)">Participantes</button>
+        <button onclick="showTab('tabFormacion', this)">Ruta Sahumadores (Histórico)</button>
+        <button onclick="showTab('tabFin', this)">Finanzas y Proveedores</button>
+        <button onclick="showTab('tabTeam', this)">Equipo</button>
+        <button onclick="showTab('tabInv', this)">Materiales e Inventario</button>
+        <button onclick="showTab('tabPlan', this)">Plan Flexible</button>
+        <button onclick="showTab('tabCfg', this)">Configuración</button>
+      </nav>
+
+      <!-- PARTICIPANTES -->
+      <section id="tabPart" class="section active">
+        <div class="kpi-grid" id="partKpis"></div>
+        <div class="card">
+          <div class="row-flex" style="justify-content:space-between; margin-bottom:12px;">
+            <h3>Lista de Participantes del Retiro</h3>
+            <button class="btn btn-sm" onclick="addManualParticipant()">+ Inscribir Manual</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Nombre</th><th>WhatsApp</th><th>Alimentación</th><th>Pago Único</th><th>Emergencia</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="partTable"></tbody>
+            </table>
+          </div>
         </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Nombre</th><th>WhatsApp</th><th>Pago / Saldo</th><th>Salud / Emergencia</th><th>Estado</th><th>Acciones</th></tr></thead>
-            <tbody id="partTable"></tbody>
+      </section>
+
+      <!-- RUTA SAHUMADORES ACUMULATIVA -->
+      <section id="tabFormacion" class="section">
+        <div class="card">
+          <h3>Avance Acumulativo · Formación de Sahumadores</h3>
+          <p class="muted">Para habilitarse como Sahumador(a), cada participante debe completar los <strong>4 Elementos (Agua, Aire, Fuego, Tierra)</strong> más el retiro final de <strong>Éter</strong> a través de todos los retiros activos e históricos.</p>
+          <div style="overflow-x:auto; margin-top:12px;">
+            <table>
+              <thead><tr><th>Participante</th><th>Retiros Cursados</th><th>Elementos Completados</th><th>Progreso</th></tr></thead>
+              <tbody id="formacionTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINANZAS Y PROVEEDORES -->
+      <section id="tabFin" class="section">
+        <div class="kpi-grid" id="finKpis"></div>
+        <div class="card">
+          <h3>Registrar Gasto / Proveedor</h3>
+          <form class="grid" onsubmit="addExpense(event)">
+            <label>Categoría
+              <select id="expCat">
+                <option>Alquiler del local</option>
+                <option>Comidas del retiro</option>
+                <option>Logística y Traslados (Carga / Pasajes)</option>
+                <option>Materiales (Leña, agua, té, café, sahúmos)</option>
+                <option>Otros gastos</option>
+              </select>
+            </label>
+            <label>Detalle / Proveedor *<input id="expDesc" required placeholder="Ej. 3 cargas de leña / Pasajes"></label>
+            <label>Monto (Bs) *<input id="expAmount" type="number" min="0" step="0.5" required></label>
+            <label>Estado
+              <select id="expStatus"><option value="Pagado">Pagado</option><option value="Pendiente">Pendiente</option></select>
+            </label>
+            <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn">Agregar Gasto</button></div>
+          </form>
+          <table style="margin-top:14px;">
+            <thead><tr><th>Categoría</th><th>Detalle</th><th>Monto</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="expTable"></tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- RUTA SAHUMADORES ACUMULATIVA -->
-    <section id="tabFormacion" class="section">
-      <div class="card">
-        <h3>Avance Acumulativo · Formación de Sahumadores</h3>
-        <p class="muted">Para habilitarse como Sahumador(a), cada participante debe completar los <strong>4 Elementos (Agua, Aire, Fuego, Tierra)</strong> más el retiro final de <strong>Éter</strong> a través de todos los retiros activos e históricos.</p>
-        <div style="overflow-x:auto; margin-top:12px;">
-          <table>
-            <thead><tr><th>Participante</th><th>Retiros Cursados</th><th>Elementos Completados</th><th>Progreso</th></tr></thead>
-            <tbody id="formacionTable"></tbody>
+      <!-- EQUIPO -->
+      <section id="tabTeam" class="section">
+        <div class="card">
+          <h3>Equipo de Servicio y Apoyo</h3>
+          <form class="grid" onsubmit="addTeamMember(event)">
+            <label>Nombre *<input id="teamName" required></label>
+            <label>Rol
+              <select id="teamRole">
+                <option>Co-facilitador(a)</option>
+                <option>Sahumador(a)</option>
+                <option>Hombre de Fuego</option>
+                <option>Ayudante</option>
+              </select>
+            </label>
+            <label>Honorarios (Bs)<input id="teamFee" type="number" min="0" value="0"></label>
+            <label>Viáticos / Pasajes (Bs)<input id="teamViatic" type="number" min="0" value="0"></label>
+            <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn">Agregar al Equipo</button></div>
+          </form>
+          <table style="margin-top:14px;">
+            <thead><tr><th>Nombre</th><th>Rol</th><th>Honorarios</th><th>Viáticos</th><th>Total</th><th></th></tr></thead>
+            <tbody id="teamTable"></tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- FINANZAS Y PROVEEDORES -->
-    <section id="tabFin" class="section">
-      <div class="kpi-grid" id="finKpis"></div>
-      <div class="card">
-        <h3>Registrar Gasto / Proveedor</h3>
-        <form class="grid" onsubmit="addExpense(event)">
-          <label>Categoría
-            <select id="expCat">
-              <option>Alquiler del local</option>
-              <option>Comidas del retiro</option>
-              <option>Logística y Traslados (Carga / Pasajes)</option>
-              <option>Materiales (Leña, agua, té, café, sahúmos)</option>
-              <option>Otros gastos</option>
-            </select>
-          </label>
-          <label>Detalle / Proveedor *<input id="expDesc" required placeholder="Ej. 3 cargas de leña / Pasajes"></label>
-          <label>Monto (Bs) *<input id="expAmount" type="number" min="0" step="0.5" required></label>
-          <label>Estado
-            <select id="expStatus"><option value="Pagado">Pagado</option><option value="Pendiente">Pendiente</option></select>
-          </label>
-          <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn">Agregar Gasto</button></div>
-        </form>
-        <table style="margin-top:14px;">
-          <thead><tr><th>Categoría</th><th>Detalle</th><th>Monto</th><th>Estado</th><th></th></tr></thead>
-          <tbody id="expTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- EQUIPO -->
-    <section id="tabTeam" class="section">
-      <div class="card">
-        <h3>Equipo de Servicio y Apoyo</h3>
-        <form class="grid" onsubmit="addTeamMember(event)">
-          <label>Nombre *<input id="teamName" required></label>
-          <label>Rol
-            <select id="teamRole">
-              <option>Co-facilitador(a)</option>
-              <option>Sahumador(a)</option>
-              <option>Hombre de Fuego</option>
-              <option>Ayudante</option>
-            </select>
-          </label>
-          <label>Honorarios (Bs)<input id="teamFee" type="number" min="0" value="0"></label>
-          <label>Viáticos / Pasajes (Bs)<input id="teamViatic" type="number" min="0" value="0"></label>
-          <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn">Agregar al Equipo</button></div>
-        </form>
-        <table style="margin-top:14px;">
-          <thead><tr><th>Nombre</th><th>Rol</th><th>Honorarios</th><th>Viáticos</th><th>Total</th><th></th></tr></thead>
-          <tbody id="teamTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- INVENTARIO -->
-    <section id="tabInv" class="section">
-      <div class="card">
-        <h3>Checklist Físico de Materiales e Insumos</h3>
-        <form class="row-flex" onsubmit="addChecklistItem(event)" style="margin-bottom:12px;">
-          <input id="chkText" required placeholder="Ej. 10 bidones de agua, leña seca, copal, té y café..." style="flex:1;">
-          <button type="submit" class="btn">Añadir Ítem</button>
-        </form>
-        <div id="chkList"></div>
-      </div>
-    </section>
-
-    <!-- PLAN FLEXIBLE -->
-    <section id="tabPlan" class="section">
-      <div class="card">
-        <h3>Flujo y Plan Flexible del Retiro</h3>
-        <p class="muted">Espacio abierto a las energías y vibración del grupo, sin horarios rígidos ni estructura cerrada.</p>
-        <form class="grid" onsubmit="addPlanBlock(event)">
-          <label>Día / Jornada<input id="planDay" placeholder="Ej. Día 1 · Apertura" required></label>
-          <label>Momento Energético<input id="planMoment" placeholder="Ej. Mañana / Círculo de Fuego / Noche" required></label>
-          <label style="grid-column:1 / -1;">Intención o Actividad Fluida *<input id="planAct" placeholder="Ej. Encendido del fuego sagrado, sahúmo de limpieza y apertura de palabra" required></label>
-          <div><button type="submit" class="btn">Agregar Momento</button></div>
-        </form>
-        <table style="margin-top:14px;">
-          <thead><tr><th>Jornada</th><th>Momento</th><th>Intención / Vivencia</th><th></th></tr></thead>
-          <tbody id="planTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- CONFIGURACION -->
-    <section id="tabCfg" class="section">
-      <div class="card">
-        <h3>Conexión con Google Sheets y Seguridad</h3>
-        <div class="grid">
-          <label style="grid-column:1/-1;">URL de Google Apps Script (/exec)
-            <input id="sheetsUrl" onchange="saveConfig()">
-          </label>
-          <label>Contraseña del Encargado
-            <input id="adminPassInput" type="text" onchange="saveConfig()">
-          </label>
+      <!-- INVENTARIO -->
+      <section id="tabInv" class="section">
+        <div class="card">
+          <h3>Checklist Físico de Materiales e Insumos</h3>
+          <form class="row-flex" onsubmit="addChecklistItem(event)" style="margin-bottom:12px;">
+            <input id="chkText" required placeholder="Ej. 10 bidones de agua, leña seca, copal, té y café..." style="flex:1;">
+            <button type="submit" class="btn">Añadir Ítem</button>
+          </form>
+          <div id="chkList"></div>
         </div>
-        <div class="row-flex" style="margin-top:14px;">
-          <button class="btn" onclick="syncFromCloud()">Cargar desde Sheets</button>
-          <button class="btn btn-sage" onclick="syncToCloud(false)">Subir todo a Sheets</button>
-          <button class="btn btn-ghost" onclick="exportJSON()">Respaldo JSON</button>
+      </section>
+
+      <!-- PLAN FLEXIBLE -->
+      <section id="tabPlan" class="section">
+        <div class="card">
+          <h3>Flujo y Plan Flexible del Retiro</h3>
+          <p class="muted">Espacio abierto a las energías y vibración del grupo, sin horarios rígidos ni estructura cerrada.</p>
+          <form class="grid" onsubmit="addPlanBlock(event)">
+            <label>Día / Jornada<input id="planDay" placeholder="Ej. Día 1 · Apertura" required></label>
+            <label>Momento Energético<input id="planMoment" placeholder="Ej. Mañana / Círculo de Fuego / Noche" required></label>
+            <label style="grid-column:1 / -1;">Intención o Actividad Fluida *<input id="planAct" placeholder="Ej. Encendido del fuego sagrado, sahúmo de limpieza y apertura de palabra" required></label>
+            <div><button type="submit" class="btn">Agregar Momento</button></div>
+          </form>
+          <table style="margin-top:14px;">
+            <thead><tr><th>Jornada</th><th>Momento</th><th>Intención / Vivencia</th><th></th></tr></thead>
+            <tbody id="planTable"></tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- CONFIGURACION -->
+      <section id="tabCfg" class="section">
+        <div class="card">
+          <h3>Conexión con Google Sheets y Seguridad</h3>
+          <div class="grid">
+            <label style="grid-column:1/-1;">URL de Google Apps Script (/exec)
+              <input id="sheetsUrl" onchange="saveConfig()">
+            </label>
+            <label>Contraseña del Encargado
+              <input id="adminPassInput" type="text" onchange="saveConfig()">
+            </label>
+          </div>
+          <div class="row-flex" style="margin-top:14px;">
+            <button class="btn" onclick="syncFromCloud()">Cargar desde Sheets</button>
+            <button class="btn btn-sage" onclick="syncToCloud(false)">Subir todo a Sheets</button>
+            <button class="btn btn-ghost" onclick="exportJSON()">Respaldo JSON</button>
+            <button class="btn btn-danger" onclick="clearAllLocalAndCloud()">Vaciar Base de Datos (Dejar en Blanco)</button>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
 </div>
 
@@ -342,7 +360,7 @@
   <div class="modal">
     <h3 id="retreatModalTitle">Configurar Retiro / Taller</h3>
     <div class="grid">
-      <label style="grid-column:1/-1;">Nombre del Retiro / Taller *<input id="rName" placeholder="Ej. Retiro Elemento Fuego · Samaipata"></label>
+      <label style="grid-column:1/-1;">Nombre del Retiro / Taller *<input id="rName" placeholder="Ej. Retiro Taller Elementos Tierra y Aire"></label>
       <label>Elemento Principal
         <select id="rElement">
           <option value="Agua">Agua</option>
@@ -359,9 +377,9 @@
           <option value="false">Inactivo (Histórico / Cerrado)</option>
         </select>
       </label>
-      <label>Ciudad / Lugar<input id="rPlace" placeholder="Ej. Samaipata"></label>
-      <label>Fechas referenciales<input id="rDates" placeholder="Ej. 15 al 17 de Enero"></label>
-      <label>Aporte / Costo (Bs)<input id="rPrice" type="number" min="0" value="500"></label>
+      <label>Ciudad / Lugar<input id="rPlace" placeholder="Ej. Santa Cruz de la Sierra"></label>
+      <label>Fechas referenciales<input id="rDates" placeholder="Ej. Sábado 09 de Enero"></label>
+      <label>Aporte Único (Bs)<input id="rPrice" type="number" min="0" value="600"></label>
       <label>Cupo máximo<input id="rCap" type="number" min="1" value="20"></label>
     </div>
     <div class="row-flex" style="justify-content:flex-end; margin-top:14px;">
@@ -373,38 +391,26 @@
 
 <script>
 const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzQx0XkOPPz4UI2XpXGtisHXS6jqyfVmWb7psG6jGl_PftEN-xcgp-MZpmNZV8Qn4ib/exec";
-const STORAGE_KEY = "abuela_carmina_v4";
+const STORAGE_KEY = "abuela_carmina_v6_clean";
 let isEditingRetreat = false;
 
 let state = {
   sheetsUrl: DEFAULT_SHEETS_URL,
   adminPass: "carmina2026",
-  activeId: "r1",
-  retreats: [
-    {
-      id: "r1",
-      name: "Retiro del Elemento Fuego",
-      element: "Fuego",
-      active: true,
-      place: "Samaipata",
-      dates: "Próximo encuentro",
-      price: 550,
-      capacity: 20,
-      participants: [],
-      expenses: [],
-      team: [],
-      checklist: [
-        { text: "Leña seca para el fuego sagrado", done: false },
-        { text: "Bidones de agua potable", done: false },
-        { text: "Té, café y hierbas para sahumar", done: false }
-      ],
-      plan: [
-        { day: "Día 1", moment: "Apertura", activity: "Encendido del fuego, sahúmo de limpieza y círculo de bienvenida" },
-        { day: "Día 2", moment: "Profundización", activity: "Trabajo energético con el elemento según la vibración del grupo" }
-      ]
-    }
-  ]
+  activeId: "",
+  retreats: []
 };
+
+function isPaidFull(p, price) {
+  if (typeof p.paidFull === "boolean") return p.paidFull;
+  return (Number(p.paid) || 0) >= price && price > 0;
+}
+
+function getDiet(p) {
+  if (p.diet === "Vegetariana" || p.diet === "Omnívora") return p.diet;
+  if (p.allergies && p.allergies.toLowerCase().includes("veg")) return "Vegetariana";
+  return "Omnívora";
+}
 
 function init() {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -415,12 +421,13 @@ function init() {
       if (!state.sheetsUrl) state.sheetsUrl = DEFAULT_SHEETS_URL;
     } catch (e) {}
   }
-  state.retreats.forEach(r => { if (typeof r.active === "undefined") r.active = true; if (!r.element) r.element = "Fuego"; });
+  state.retreats.forEach(r => { if (typeof r.active === "undefined") r.active = true; if (!r.element) r.element = "Integral"; });
   renderAll();
   syncFromCloud(true);
 }
 
 function current() {
+  if (!state.retreats.length) return null;
   return state.retreats.find(r => r.id === state.activeId) || state.retreats[0];
 }
 
@@ -431,7 +438,6 @@ function saveState(pushCloud = true) {
 }
 
 function renderAll() {
-  // Public select (only active retreats)
   const activeRetreats = state.retreats.filter(r => r.active);
   const pubSel = document.getElementById("pubRetreatSelect");
   const noAlert = document.getElementById("noActiveAlert");
@@ -443,23 +449,41 @@ function renderAll() {
     noAlert.classList.add("hidden");
     pubForm.classList.remove("hidden");
     const prev = pubSel.value;
-    pubSel.innerHTML = activeRetreats.map(r => `<option value="${r.id}">${r.name} (${r.element}) — ${r.place}</option>`).join("");
+    pubSel.innerHTML = activeRetreats.map(r => `<option value="${r.id}">${r.name} — ${r.place}</option>`).join("");
     if (activeRetreats.some(r => r.id === prev)) pubSel.value = prev;
     updatePublicRetreatInfo();
   }
 
-  // Admin select (all retreats: active + inactive history)
-  const admSel = document.getElementById("adminRetreatSelect");
-  admSel.innerHTML = state.retreats.map(r => `<option value="${r.id}">${r.active ? "🟢" : "⚪ [Histórico]"} ${r.name} (${r.element})</option>`).join("");
-  admSel.value = current().id;
-
-  const r = current();
-  const badge = document.getElementById("retreatStatusBadge");
-  badge.textContent = r.active ? "Activo · Abierto" : "Inactivo · Histórico";
-  badge.className = "badge " + (r.active ? "b-ok" : "b-off");
-
   document.getElementById("sheetsUrl").value = state.sheetsUrl || "";
   document.getElementById("adminPassInput").value = state.adminPass || "carmina2026";
+
+  const admSel = document.getElementById("adminRetreatSelect");
+  const badge = document.getElementById("retreatStatusBadge");
+  const emptyBanner = document.getElementById("emptyAdminBanner");
+  const workspace = document.getElementById("adminWorkspace");
+  const btnEdit = document.getElementById("btnEditRetreat");
+
+  if (!state.retreats.length) {
+    admSel.innerHTML = `<option value="">(Sin retiros creados)</option>`;
+    badge.textContent = "Vacío";
+    badge.className = "badge b-off";
+    btnEdit.classList.add("hidden");
+    emptyBanner.classList.remove("hidden");
+    workspace.classList.add("hidden");
+    return;
+  }
+
+  btnEdit.classList.remove("hidden");
+  emptyBanner.classList.add("hidden");
+  workspace.classList.remove("hidden");
+
+  const r = current();
+  state.activeId = r.id;
+  admSel.innerHTML = state.retreats.map(x => `<option value="${x.id}">${x.active ? "🟢" : "⚪ [Histórico]"} ${x.name}</option>`).join("");
+  admSel.value = r.id;
+
+  badge.textContent = r.active ? "Activo · Abierto" : "Inactivo · Histórico";
+  badge.className = "badge " + (r.active ? "b-ok" : "b-off");
 
   renderParticipants();
   renderFormacion();
@@ -474,7 +498,7 @@ function updatePublicRetreatInfo() {
   if (!r) return;
   const confirmed = r.participants.filter(p => !p.waitlist).length;
   const avail = Math.max(0, r.capacity - confirmed);
-  document.getElementById("pubRetreatDetails").innerHTML = `<strong>Lugar:</strong> ${r.place} · <strong>Fechas:</strong> ${r.dates} · <strong>Aporte:</strong> Bs ${r.price} · <strong>Cupos disponibles:</strong> ${avail > 0 ? avail : "Lista de espera"}`;
+  document.getElementById("pubRetreatDetails").innerHTML = `<strong>Lugar:</strong> ${r.place} · <strong>Fechas:</strong> ${r.dates} · <strong>Aporte Único:</strong> Bs ${r.price} · <strong>Cupos disponibles:</strong> ${avail > 0 ? avail : "Lista de espera"}`;
 }
 
 function submitPublicRegistration(e) {
@@ -482,54 +506,61 @@ function submitPublicRegistration(e) {
   const r = state.retreats.find(x => x.id === document.getElementById("pubRetreatSelect").value);
   if (!r) return;
   const confirmed = r.participants.filter(p => !p.waitlist).length;
-  const paid = Number(document.getElementById("pubPaid").value) || 0;
+  const paidFull = document.getElementById("pubPaidStatus").value === "true";
   const p = {
     id: "p" + Date.now(),
     name: document.getElementById("pubName").value.trim(),
     phone: document.getElementById("pubPhone").value.trim(),
     city: document.getElementById("pubCity").value.trim(),
-    paid,
-    allergies: document.getElementById("pubAllergies").value.trim() || "Ninguna",
-    medical: document.getElementById("pubMedical").value.trim() || "Ninguna",
+    diet: document.getElementById("pubDiet").value,
+    paidFull,
+    paid: paidFull ? r.price : 0,
     emergName: document.getElementById("pubEmergName").value.trim(),
     emergPhone: document.getElementById("pubEmergPhone").value.trim(),
-    waitlist: confirmed >= r.capacity,
-    confirmedByAdmin: false
+    waitlist: confirmed >= r.capacity
   };
   r.participants.push(p);
   saveState(true);
   const rec = document.getElementById("publicReceipt");
   rec.classList.remove("hidden");
-  rec.innerHTML = `<strong>¡Solicitud enviada con éxito, ${p.name}!</strong><br>Retiro: ${r.name} · Abono registrado: Bs ${p.paid} · Saldo: Bs ${Math.max(0, r.price - p.paid)}.<br>${p.waitlist ? "<em>Nota: El cupo está lleno; quedaste en lista de espera prioritaria.</em>" : "Pronto recibirás confirmación por WhatsApp."}`;
+  rec.innerHTML = `<strong>¡Solicitud enviada con éxito, ${p.name}!</strong><br>Retiro: ${r.name} · Alimentación: <strong>${p.diet}</strong> · Pago Único (Bs ${r.price}): <strong>${paidFull ? "Pagado" : "Pendiente de transferencia"}</strong>.<br>${p.waitlist ? "<em>Nota: El cupo está lleno; quedaste en lista de espera prioritaria.</em>" : "Pronto recibirás confirmación por WhatsApp."}`;
   e.target.reset();
   updatePublicRetreatInfo();
 }
 
 function renderParticipants() {
   const r = current();
-  const totalCollected = r.participants.reduce((s, p) => s + (Number(p.paid) || 0), 0);
-  const pending = r.participants.reduce((s, p) => s + Math.max(0, r.price - (Number(p.paid) || 0)), 0);
+  if (!r) return;
+  const paidCount = r.participants.filter(p => isPaidFull(p, r.price)).length;
+  const pendingCount = r.participants.length - paidCount;
+  const totalCollected = paidCount * r.price;
+  const omnivCount = r.participants.filter(p => getDiet(p) === "Omnívora").length;
+  const vegCount = r.participants.filter(p => getDiet(p) === "Vegetariana").length;
+
   document.getElementById("partKpis").innerHTML = `
     <div class="kpi"><small>Inscritos / Cupo</small><strong>${r.participants.length} / ${r.capacity}</strong></div>
-    <div class="kpi"><small>Recaudado</small><strong>Bs ${totalCollected}</strong></div>
-    <div class="kpi"><small>Por Cobrar</small><strong>Bs ${pending}</strong></div>
+    <div class="kpi"><small>Recaudado (${paidCount} pagados)</small><strong>Bs ${totalCollected}</strong></div>
+    <div class="kpi"><small>Pendientes de Pago</small><strong>${pendingCount} (Bs ${pendingCount * r.price})</strong></div>
+    <div class="kpi"><small>Menús (Omnív. / Veg.)</small><strong>${omnivCount} / ${vegCount}</strong></div>
   `;
   document.getElementById("partTable").innerHTML = r.participants.map((p, i) => {
-    const saldo = Math.max(0, r.price - (Number(p.paid) || 0));
-    const waText = encodeURIComponent(`Hola ${p.name}, desde la Escuela de la Abuela Carmiña confirmamos tu inscripción al *${r.name}* (${r.place}). Abono: Bs ${p.paid}. Saldo pendiente: Bs ${saldo}. ¡Te esperamos!`);
+    const paid = isPaidFull(p, r.price);
+    const diet = getDiet(p);
+    const waText = encodeURIComponent(`Hola ${p.name}, desde la Escuela de la Abuela Carmiña confirmamos tu inscripción al *${r.name}* (${r.place}). Menú: ${diet}. Estado del aporte único (Bs ${r.price}): ${paid ? "PAGADO ✓" : "PENDIENTE"}. ¡Te esperamos!`);
     return `<tr>
       <td><strong>${p.name}</strong><br><span class="muted">${p.city || ""}</span></td>
       <td>${p.phone}</td>
-      <td>Pagado: <strong>Bs ${p.paid}</strong><br><span class="muted">Saldo: Bs ${saldo}</span></td>
-      <td><small>Alergias: ${p.allergies}<br>Salud: ${p.medical}<br>Emerg: ${p.emergName} (${p.emergPhone})</small></td>
+      <td><span class="badge ${diet==='Vegetariana'?'b-ok':'b-off'}">${diet}</span></td>
+      <td><span class="badge ${paid?'b-ok':'b-warn'}">${paid ? 'Pagado (Bs '+r.price+')' : 'Pendiente'}</span></td>
+      <td><small>${p.emergName}<br>${p.emergPhone}</small></td>
       <td><span class="badge ${p.waitlist ? 'b-warn' : 'b-ok'}">${p.waitlist ? 'Lista Espera' : 'Confirmado'}</span></td>
       <td class="row-flex">
         <a class="btn btn-sage btn-sm" style="text-decoration:none;" target="_blank" href="https://wa.me/591${p.phone.replace(/\D/g,'')}?text=${waText}">WhatsApp</a>
-        <button class="btn btn-ghost btn-sm" onclick="editPayment(${i})">Abono</button>
+        <button class="btn btn-ghost btn-sm" onclick="togglePayment(${i})">${paid ? 'Marcar Pendiente' : 'Confirmar Pago'}</button>
         <button class="btn btn-danger btn-sm" onclick="delItem('participants',${i})">✕</button>
       </td>
     </tr>`;
-  }).join("") || `<tr><td colspan="6" class="muted">Aún no hay participantes registrados en este retiro.</td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="muted">Aún no hay participantes registrados en este retiro.</td></tr>`;
 }
 
 function renderFormacion() {
@@ -558,7 +589,9 @@ function renderFormacion() {
 
 function renderFinances() {
   const r = current();
-  const income = r.participants.reduce((s, p) => s + (Number(p.paid) || 0), 0);
+  if (!r) return;
+  const paidCount = r.participants.filter(p => isPaidFull(p, r.price)).length;
+  const income = paidCount * r.price;
   const expTotal = r.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
   const teamTotal = r.team.reduce((s, t) => s + (Number(t.fee) || 0) + (Number(t.viatic) || 0), 0);
   const net = income - expTotal - teamTotal;
@@ -577,6 +610,7 @@ function renderFinances() {
 
 function renderTeam() {
   const r = current();
+  if (!r) return;
   document.getElementById("teamTable").innerHTML = r.team.map((t, i) => `<tr>
     <td><strong>${t.name}</strong></td><td>${t.role}</td><td>Bs ${t.fee}</td><td>Bs ${t.viatic}</td>
     <td><strong>Bs ${(Number(t.fee)||0)+(Number(t.viatic)||0)}</strong></td>
@@ -586,6 +620,7 @@ function renderTeam() {
 
 function renderChecklist() {
   const r = current();
+  if (!r) return;
   document.getElementById("chkList").innerHTML = r.checklist.map((c, i) => `
     <div class="row-flex" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
       <label style="flex-direction:row; align-items:center; cursor:pointer; font-weight:500;">
@@ -599,6 +634,7 @@ function renderChecklist() {
 
 function renderPlan() {
   const r = current();
+  if (!r) return;
   document.getElementById("planTable").innerHTML = r.plan.map((p, i) => `<tr>
     <td><strong>${p.day}</strong></td><td>${p.moment}</td><td>${p.activity}</td>
     <td><button class="btn btn-danger btn-sm" onclick="delItem('plan',${i})">✕</button></td>
@@ -606,27 +642,35 @@ function renderPlan() {
 }
 
 function addManualParticipant() {
+  if (!current()) return;
   const name = prompt("Nombre completo del participante:");
   if (!name) return;
   const phone = prompt("WhatsApp:") || "";
-  const paid = Number(prompt("Monto abonado (Bs):", "0")) || 0;
+  const isVeg = confirm("¿Prefiere alimentación VEGETARIANA?
+(Aceptar = Vegetariana / Cancelar = Omnívora)");
+  const paidFull = confirm("¿Ya realizó el PAGO ÚNICO completo?
+(Aceptar = Pagado / Cancelar = Pendiente)");
   current().participants.push({
-    id: "p" + Date.now(), name: name.trim(), phone, city: "", paid,
-    allergies: "Ninguna", medical: "Ninguna", emergName: "-", emergPhone: "-", waitlist: false
+    id: "p" + Date.now(), name: name.trim(), phone, city: "",
+    diet: isVeg ? "Vegetariana" : "Omnívora",
+    paidFull, paid: paidFull ? current().price : 0,
+    emergName: "-", emergPhone: "-", waitlist: false
   });
   saveState(true);
 }
 
-function editPayment(i) {
-  const p = current().participants[i];
-  const val = prompt(`Monto total pagado por ${p.name} (Costo: Bs ${current().price}):`, p.paid);
-  if (val === null) return;
-  p.paid = Number(val) || 0;
+function togglePayment(i) {
+  const r = current();
+  const p = r.participants[i];
+  const next = !isPaidFull(p, r.price);
+  p.paidFull = next;
+  p.paid = next ? r.price : 0;
   saveState(true);
 }
 
 function addExpense(e) {
   e.preventDefault();
+  if (!current()) return;
   current().expenses.push({
     cat: document.getElementById("expCat").value,
     desc: document.getElementById("expDesc").value.trim(),
@@ -639,6 +683,7 @@ function addExpense(e) {
 
 function addTeamMember(e) {
   e.preventDefault();
+  if (!current()) return;
   current().team.push({
     name: document.getElementById("teamName").value.trim(),
     role: document.getElementById("teamRole").value,
@@ -651,6 +696,7 @@ function addTeamMember(e) {
 
 function addChecklistItem(e) {
   e.preventDefault();
+  if (!current()) return;
   current().checklist.push({ text: document.getElementById("chkText").value.trim(), done: false });
   e.target.reset();
   saveState(true);
@@ -663,6 +709,7 @@ function toggleChk(i) {
 
 function addPlanBlock(e) {
   e.preventDefault();
+  if (!current()) return;
   current().plan.push({
     day: document.getElementById("planDay").value.trim(),
     moment: document.getElementById("planMoment").value.trim(),
@@ -681,13 +728,14 @@ function delItem(key, i) {
 function openRetreatModal(edit) {
   isEditingRetreat = edit;
   const r = current();
+  if (edit && !r) return;
   document.getElementById("retreatModalTitle").textContent = edit ? "Editar Retiro / Cambiar Estado" : "Nuevo Retiro / Taller";
   document.getElementById("rName").value = edit ? r.name : "";
   document.getElementById("rElement").value = edit ? r.element : "Fuego";
   document.getElementById("rActive").value = edit ? String(r.active) : "true";
   document.getElementById("rPlace").value = edit ? r.place : "";
   document.getElementById("rDates").value = edit ? r.dates : "";
-  document.getElementById("rPrice").value = edit ? r.price : 550;
+  document.getElementById("rPrice").value = edit ? r.price : 600;
   document.getElementById("rCap").value = edit ? r.capacity : 20;
   document.getElementById("retreatModal").style.display = "flex";
 }
@@ -704,7 +752,7 @@ function saveRetreatModal() {
     price: Number(document.getElementById("rPrice").value) || 0,
     capacity: Number(document.getElementById("rCap").value) || 20
   };
-  if (isEditingRetreat) {
+  if (isEditingRetreat && current()) {
     Object.assign(current(), data);
   } else {
     const id = "r" + Date.now();
@@ -713,6 +761,16 @@ function saveRetreatModal() {
   }
   closeModal("retreatModal");
   saveState(true);
+}
+
+function clearAllLocalAndCloud() {
+  if (!confirm("¿Seguro que deseas eliminar TODOS los retiros y datos de muestra para dejar la aplicación completamente en blanco?")) return;
+  state.retreats = [];
+  state.activeId = "";
+  localStorage.removeItem("abuela_carmina_v4");
+  localStorage.removeItem("abuela_carmina_v5");
+  saveState(true);
+  alert("Base de datos vaciada. Ya puedes crear el primer retiro oficial.");
 }
 
 function switchRetreat(id) {
@@ -785,7 +843,7 @@ async function syncFromCloud(silent = false) {
   try {
     const res = await fetch(state.sheetsUrl);
     const json = JSON.parse(await res.text());
-    if (json.status === "ok" && json.data && json.data.retreats) {
+    if (json.status === "ok" && json.data && Array.isArray(json.data.retreats)) {
       state = { ...state, ...json.data };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
