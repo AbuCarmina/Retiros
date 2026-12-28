@@ -3,1371 +3,808 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Retiros de los Elementos — Abuela Carmiña</title>
+<title>Abuela Carmiña - Retiros de los Elementos</title>
+<link rel="icon" type="image/png" href="icon-app.png">
+<link rel="apple-touch-icon" href="icon-app.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f3ee;
-    --surface: #ffffff;
-    --surface-alt: #efe9df;
-    --primary: #7c3f1d;
-    --primary-dark: #582a11;
-    --accent: #2f5d50;
-    --text: #2b241f;
-    --muted: #6e635b;
-    --border: #ddd3c5;
-    --danger: #b42318;
-    --warning: #b54708;
-    --success: #067647;
-    --radius: 12px;
+    --primary: #2C4C3B;
+    --primary-mid: #4A6B5D;
+    --sage: #8FA876;
+    --bg: #F6F8F5;
+    --card: #FFFFFF;
+    --text: #1F2E26;
+    --muted: #5C7065;
+    --border: #DCE5DD;
+    --accent: #C81D3A;
+    --ok: #2D6A4F;
+    --warn: #B7791F;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-  }
-  header {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    color: #fff;
-    padding: 1rem 1.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-  }
-  .brand h1 {
-    margin: 0;
-    font-size: 1.2rem;
-    letter-spacing: 0.3px;
-  }
-  .brand span {
-    font-size: 0.82rem;
-    opacity: 0.88;
-  }
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-  .badge-sync {
-    background: rgba(255,255,255,0.16);
-    padding: 0.3rem 0.65rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-  }
-  button {
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-    padding: 0.55rem 0.9rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: opacity 0.15s, transform 0.05s;
-  }
-  button:active { transform: scale(0.98); }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-accent { background: var(--accent); color: #fff; }
-  .btn-light { background: rgba(255,255,255,0.92); color: var(--primary-dark); }
-  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-  .btn-danger { background: #fee4e2; color: var(--danger); }
-  .btn-sm { padding: 0.35rem 0.6rem; font-size: 0.78rem; }
-  .btn-wa { background: #1f8b4c; color: #fff; }
-
-  .container {
-    max-width: 1120px;
-    margin: 1.25rem auto;
-    padding: 0 1rem 3rem;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    margin-bottom: 1.15rem;
-    box-shadow: 0 2px 6px rgba(43,36,31,0.04);
-  }
-  .card h2, .card h3 {
-    margin-top: 0;
-    color: var(--primary-dark);
-  }
+  * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%); color: #fff; padding: 16px 20px; }
+  .top-bar { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 2px solid rgba(255,255,255,0.25); }
+  .brand-title { font-family: 'Great Vibes', cursive; font-size: 2.1rem; line-height: 1; letter-spacing: 0.5px; }
+  .brand-sub { font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
+  .elements-bar { max-width: 1100px; margin: 12px auto 0; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18); display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.82rem; }
+  .el-item { display: flex; align-items: center; gap: 6px; opacity: 0.95; }
+  .el-item svg { width: 18px; height: 18px; stroke-width: 1.8; fill: none; }
+  .container { max-width: 1100px; margin: 20px auto; padding: 0 16px 40px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(44,76,59,0.04); }
+  h2, h3 { margin: 0 0 12px; color: var(--primary); }
   .muted { color: var(--muted); font-size: 0.88rem; }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0.85rem;
-  }
-  label {
-    display: flex;
-    flex-direction: column;
-    font-size: 0.84rem;
-    font-weight: 600;
-    gap: 0.3rem;
-    color: var(--text);
-  }
-  input, select, textarea {
-    padding: 0.58rem 0.7rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.92rem;
-    font-family: inherit;
-    background: #fff;
-  }
-  input:focus, select:focus, textarea:focus {
-    outline: 2px solid rgba(124,63,29,0.25);
-    border-color: var(--primary);
-  }
-  .row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1rem;
-    align-items: center;
-  }
-
-  /* Public registration view */
-  .public-hero {
-    max-width: 680px;
-    margin: 0 auto;
-  }
-  .retreat-banner {
-    background: var(--surface-alt);
-    border-left: 4px solid var(--primary);
-    padding: 0.85rem 1rem;
-    border-radius: 8px;
-    margin: 0.75rem 0 1rem;
-    font-size: 0.9rem;
-  }
-  .receipt-box {
-    background: #ecfdf3;
-    border: 1px solid #abefc6;
-    color: #065f46;
-    padding: 1.2rem;
-    border-radius: var(--radius);
-    margin-top: 1rem;
-  }
-
-  /* Admin navigation & layout */
-  .admin-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    margin-bottom: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  nav.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-  }
-  nav.tabs button {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  nav.tabs button.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
+  .btn { background: var(--primary); color: #fff; border: none; padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+  .btn:hover { background: var(--primary-mid); }
+  .btn-sage { background: var(--sage); color: #16261D; }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.55); }
+  .btn-ghost { background: #EEF3EE; color: var(--primary); }
+  .btn-danger { background: #FDECEC; color: #A61B1B; }
+  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; font-weight: 600; color: var(--primary); }
+  input, select, textarea { padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: #FAFDF9; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-mid); background: #fff; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  nav button { background: #E6EDE7; color: var(--primary); border: none; padding: 8px 13px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+  nav button.active { background: var(--primary); color: #fff; }
   .section { display: none; }
   .section.active { display: block; }
-
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 0.85rem;
-    margin-bottom: 1rem;
-  }
-  .kpi {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.95rem;
-  }
-  .kpi .label { font-size: 0.8rem; color: var(--muted); }
-  .kpi .val { font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem; }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.87rem;
-  }
-  th, td {
-    text-align: left;
-    padding: 0.65rem 0.55rem;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  th { background: var(--surface-alt); color: var(--primary-dark); }
-  .table-wrap { overflow-x: auto; }
-
-  .pill {
-    display: inline-block;
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-  }
-  .pill-ok { background: #dcfae6; color: var(--success); }
-  .pill-warn { background: #fef0c7; color: var(--warning); }
-  .pill-bad { background: #fee4e2; color: var(--danger); }
-
-  /* Modals */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    z-index: 999;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: #fff;
-    border-radius: var(--radius);
-    max-width: 520px;
-    width: 100%;
-    padding: 1.25rem;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--sage); border-radius: 10px; padding: 12px 14px; }
+  .kpi small { color: var(--muted); font-size: 0.78rem; display: block; }
+  .kpi strong { font-size: 1.25rem; color: var(--primary); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .b-ok { background: #DCFCE7; color: #166534; }
+  .b-warn { background: #FEF3C7; color: #92400E; }
+  .b-off { background: #E5E7EB; color: #374151; }
+  .qr-box { display: flex; gap: 16px; align-items: center; background: #F1F6F1; border: 1px dashed var(--sage); border-radius: 12px; padding: 14px; margin-top: 12px; flex-wrap: wrap; }
+  .qr-box img { width: 130px; height: 130px; object-fit: contain; border-radius: 8px; background: #fff; padding: 4px; border: 1px solid var(--border); }
+  .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .modal { background: #fff; border-radius: 14px; max-width: 480px; width: 100%; padding: 20px; }
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <h1>Retiros de los Elementos — Abuela Carmiña</h1>
-    <span id="headerSubtitle">Portal de Inscripción y Gestión Integral</span>
+  <div class="top-bar">
+    <div class="brand">
+      <img src="icon-app.png" alt="Logo" onerror="this.style.display='none'">
+      <div>
+        <div class="brand-title">Abuela 🔥 Carmiña</div>
+        <div class="brand-sub">Talleres y Retiros de los Elementos · Formación de Sahumadores</div>
+      </div>
+    </div>
+    <div class="row-flex">
+      <span id="syncStatus" class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">Listo</span>
+      <button id="btnAdminLogin" class="btn btn-outline btn-sm" onclick="openLogin()">Acceso Encargado</button>
+      <button id="btnAdminLogout" class="btn btn-outline btn-sm hidden" onclick="logoutAdmin()">Salir a Vista Pública</button>
+    </div>
   </div>
-  <div class="header-actions">
-    <span id="syncStatus" class="badge-sync">Conectando...</span>
-    <button id="btnAdminLogin" class="btn-light" onclick="openLoginModal()">Acceso Encargado</button>
-    <button id="btnAdminLogout" class="btn-light hidden" onclick="logoutAdmin()">Salir a Vista Pública</button>
+  <!-- Barra de Elementos: Agua, Aire, Fuego, Tierra y Éter al final -->
+  <div class="elements-bar">
+    <div class="el-item" title="Agua">
+      <svg viewBox="0 0 24 24" stroke="#93C5FD"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      <span>Agua</span>
+    </div>
+    <div class="el-item" title="Aire">
+      <svg viewBox="0 0 24 24" stroke="#E5E7EB"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg>
+      <span>Aire</span>
+    </div>
+    <div class="el-item" title="Fuego">
+      <svg viewBox="0 0 24 24" stroke="#FCA5A5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      <span>Fuego</span>
+    </div>
+    <div class="el-item" title="Tierra">
+      <svg viewBox="0 0 24 24" stroke="#FDE047"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      <span>Tierra</span>
+    </div>
+    <div class="el-item" title="Éter">
+      <svg viewBox="0 0 24 24" stroke="#86EFAC"><path d="M12 12c0-1.5 1.5-2.5 3-2.5 2.5 0 4 2 4 4.5 0 3.5-3 6-6.5 6-4.5 0-8-3.5-8-8 0-5.5 4.5-9.5 10-9.5"/></svg>
+      <span>Éter</span>
+    </div>
   </div>
 </header>
 
 <div class="container">
-
-  <!-- ==================== VISTA PÚBLICA: INSCRIPCIÓN ==================== -->
-  <div id="publicView" class="public-hero">
+  <!-- VISTA PÚBLICA DE INSCRIPCIÓN -->
+  <div id="publicView">
     <div class="card">
-      <h2>Solicitud de Inscripción</h2>
-      <p class="muted">Selecciona el retiro o taller al que deseas asistir y completa tus datos personales y de salud.</p>
-
-      <div id="publicFormContainer">
-        <div class="form-grid">
-          <label style="grid-column: 1 / -1;">Retiro o Taller a participar *
-            <select id="pubRetreatSelect" onchange="updatePublicRetreatInfo()"></select>
+      <h2>Inscripción a Retiro / Taller</h2>
+      <p class="muted">Selecciona el encuentro activo, completa tus datos personales y de cuidado físico para reservar tu espacio.</p>
+      <div id="noActiveAlert" class="badge b-warn hidden" style="padding:10px;border-radius:8px;display:block;margin-bottom:12px;">
+        Actualmente no hay retiros activos abiertos a inscripción. Consulta pronto las próximas fechas.
+      </div>
+      <form id="publicForm" onsubmit="submitPublicRegistration(event)">
+        <div class="grid">
+          <label style="grid-column: 1 / -1;">Retiro o Taller disponible *
+            <select id="pubRetreatSelect" required onchange="updatePublicRetreatInfo()"></select>
           </label>
+          <div id="pubRetreatDetails" class="muted" style="grid-column: 1 / -1; background:#F1F6F1; padding:10px; border-radius:8px;"></div>
+          <label>Nombre completo *<input id="pubName" required placeholder="Ej. Ana María López"></label>
+          <label>Teléfono / WhatsApp *<input id="pubPhone" required placeholder="Ej. 70012345"></label>
+          <label>Ciudad de procedencia<input id="pubCity" placeholder="Ej. Santa Cruz"></label>
+          <label>Abono inicial realizado (Bs)<input id="pubPaid" type="number" min="0" step="1" value="0"></label>
+          <label>Alergias o alimentación especial<input id="pubAllergies" placeholder="Vegetariana, celíaca, alergia a... o Ninguna"></label>
+          <label>Condición médica o medicación<input id="pubMedical" placeholder="Asma, presión, etc. o Ninguna"></label>
+          <label>Contacto de emergencia (Nombre) *<input id="pubEmergName" required placeholder="Familiar o persona cercana"></label>
+          <label>Teléfono de emergencia *<input id="pubEmergPhone" required placeholder="Número disponible"></label>
         </div>
 
-        <div id="pubRetreatDetails" class="retreat-banner"></div>
-
-        <form id="publicRegForm" onsubmit="submitPublicRegistration(event)">
-          <div class="form-grid">
-            <label>Nombre completo *
-              <input id="pubName" required placeholder="Ej. Ana María Quispe">
-            </label>
-            <label>Teléfono / WhatsApp *
-              <input id="pubPhone" required placeholder="Ej. 70012345">
-            </label>
-            <label>Monto de reserva / abono (Bs)
-              <input id="pubPaid" type="number" min="0" step="1" value="0">
-            </label>
-            <label>Contacto de emergencia (Nombre y teléfono) *
-              <input id="pubEmergency" required placeholder="Ej. Carlos Quispe - 71122334">
-            </label>
-            <label style="grid-column: 1 / -1;">Alergias o restricciones alimentarias
-              <input id="pubAllergies" placeholder="Ej. Vegetariana, alergia a frutos secos, ninguna...">
-            </label>
-            <label style="grid-column: 1 / -1;">Condiciones médicas, cirugías recientes o medicación
-              <textarea id="pubMedical" rows="2" placeholder="Información importante para cuidarte durante el trabajo con fuego y sahúmos (opcional)"></textarea>
-            </label>
+        <div class="qr-box">
+          <img src="qr-bisa.png" alt="QR Pago Banco BISA" onerror="this.style.display='none'">
+          <div>
+            <strong>Intercambio Energético · Datos de Transferencia</strong>
+            <div class="muted" style="margin-top:4px;">
+              Banco: <strong>Banco BISA</strong> · Cuenta: <strong>1127522401</strong><br>
+              Titular: <strong>María del Carmen Salvatierra Justiniano</strong><br>
+              <em>Si ya realizaste tu transferencia o pago QR, registra el monto abonado arriba.</em>
+            </div>
           </div>
-          <div class="row-actions">
-            <button type="submit" id="btnSubmitPublic" class="btn-primary" style="width:100%; padding:0.75rem; font-size:1rem;">Enviar Solicitud de Inscripción</button>
-          </div>
-        </form>
-      </div>
+        </div>
 
-      <div id="publicReceiptContainer" class="hidden">
-        <div class="receipt-box">
-          <h3 style="margin-top:0; color:#065f46;">¡Solicitud Registrada con Éxito!</h3>
-          <p id="receiptSummary"></p>
-          <p style="font-size:0.86rem; margin-bottom:0;">El encargado del retiro revisará tu registro y se comunicará contigo por WhatsApp para enviarte la confirmación oficial.</p>
+        <div style="margin-top:16px;">
+          <button type="submit" class="btn">Enviar Solicitud de Inscripción</button>
         </div>
-        <div class="row-actions">
-          <button class="btn-outline" onclick="resetPublicForm()">Registrar otra persona / Cerrar comprobante</button>
-        </div>
-      </div>
+      </form>
+      <div id="publicReceipt" class="hidden" style="margin-top:16px; padding:16px; background:#DCFCE7; border-radius:10px; color:#14532D;"></div>
     </div>
   </div>
 
-  <!-- ==================== VISTA PRIVADA: ENCARGADO ==================== -->
+  <!-- PANEL PRIVADO ENCARGADO -->
   <div id="adminView" class="hidden">
-    <div class="admin-bar">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-        <strong>Retiro activo:</strong>
-        <select id="adminRetreatSelect" onchange="switchRetreat(this.value)"></select>
-        <button class="btn-primary btn-sm" onclick="createNewRetreat()">+ Nuevo Retiro</button>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <button class="btn-accent btn-sm" onclick="syncFromCloud()">Actualizar desde Sheets</button>
-        <button class="btn-outline btn-sm" onclick="syncToCloud(false)">Guardar en Sheets</button>
+    <div class="card">
+      <div class="row-flex" style="justify-content:space-between;">
+        <div class="row-flex">
+          <label style="margin:0;">Retiro seleccionado:
+            <select id="adminRetreatSelect" onchange="switchRetreat(this.value)"></select>
+          </label>
+          <span id="retreatStatusBadge" class="badge"></span>
+        </div>
+        <div class="row-flex">
+          <button class="btn btn-sm" onclick="openRetreatModal(false)">+ Nuevo Retiro</button>
+          <button class="btn btn-ghost btn-sm" onclick="openRetreatModal(true)">Editar / Estado</button>
+          <button class="btn btn-sage btn-sm" onclick="syncToCloud(false)">Guardar en Sheets</button>
+        </div>
       </div>
     </div>
 
-    <nav class="tabs">
-      <button class="active" onclick="showTab('tabPart', this)">Participantes y Confirmación</button>
-      <button onclick="showTab('tabSummary', this)">Resumen Financiero</button>
-      <button onclick="showTab('tabExpenses', this)">Proveedores y Logística</button>
-      <button onclick="showTab('tabTeam', this)">Equipo (Sahumadores / Fuego)</button>
-      <button onclick="showTab('tabChecklist', this)">Inventario Físico</button>
-      <button onclick="showTab('tabPlan', this)">Programa y Datos del Retiro</button>
-      <button onclick="showTab('tabConfig', this)">Configuración</button>
+    <nav>
+      <button class="active" onclick="showTab('tabPart', this)">Participantes y Salud</button>
+      <button onclick="showTab('tabFormacion', this)">Ruta Sahumadores (Histórico)</button>
+      <button onclick="showTab('tabFin', this)">Finanzas y Proveedores</button>
+      <button onclick="showTab('tabTeam', this)">Equipo</button>
+      <button onclick="showTab('tabInv', this)">Materiales e Inventario</button>
+      <button onclick="showTab('tabPlan', this)">Plan Flexible</button>
+      <button onclick="showTab('tabCfg', this)">Configuración</button>
     </nav>
 
-    <!-- 1. PARTICIPANTES -->
+    <!-- PARTICIPANTES -->
     <section id="tabPart" class="section active">
+      <div class="kpi-grid" id="partKpis"></div>
       <div class="card">
-        <h3>Listado de Solicitantes e Inscritos</h3>
-        <p class="muted">Revisa las solicitudes entrantes, consulta su ficha de salud y envía la confirmación directa por WhatsApp.</p>
-        <div class="form-grid" style="margin-bottom:0.85rem;">
-          <label>Buscar participante
-            <input id="filterPartSearch" placeholder="Nombre o teléfono..." oninput="renderParticipants()">
-          </label>
-          <label>Filtrar estado
-            <select id="filterPartStatus" onchange="renderParticipants()">
-              <option value="all">Todos</option>
-              <option value="pending_conf">Pendientes de confirmar</option>
-              <option value="confirmed">Confirmados</option>
-              <option value="debt">Con saldo pendiente</option>
-              <option value="waitlist">Lista de espera</option>
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:12px;">
+          <h3>Lista de Participantes del Retiro</h3>
+          <button class="btn btn-sm" onclick="addManualParticipant()">+ Inscribir Manual</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Nombre</th><th>WhatsApp</th><th>Pago / Saldo</th><th>Salud / Emergencia</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="partTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUTA SAHUMADORES ACUMULATIVA -->
+    <section id="tabFormacion" class="section">
+      <div class="card">
+        <h3>Avance Acumulativo · Formación de Sahumadores</h3>
+        <p class="muted">Para habilitarse como Sahumador(a), cada participante debe completar los <strong>4 Elementos (Agua, Aire, Fuego, Tierra)</strong> más el retiro final de <strong>Éter</strong> a través de todos los retiros activos e históricos.</p>
+        <div style="overflow-x:auto; margin-top:12px;">
+          <table>
+            <thead><tr><th>Participante</th><th>Retiros Cursados</th><th>Elementos Completados</th><th>Progreso</th></tr></thead>
+            <tbody id="formacionTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANZAS Y PROVEEDORES -->
+    <section id="tabFin" class="section">
+      <div class="kpi-grid" id="finKpis"></div>
+      <div class="card">
+        <h3>Registrar Gasto / Proveedor</h3>
+        <form class="grid" onsubmit="addExpense(event)">
+          <label>Categoría
+            <select id="expCat">
+              <option>Alquiler del local</option>
+              <option>Comidas del retiro</option>
+              <option>Logística y Traslados (Carga / Pasajes)</option>
+              <option>Materiales (Leña, agua, té, café, sahúmos)</option>
+              <option>Otros gastos</option>
             </select>
           </label>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Participante</th>
-                <th>Estado / Cupo</th>
-                <th>Pagos (Bs)</th>
-                <th>Salud / Alertas</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="partTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. RESUMEN FINANCIERO -->
-    <section id="tabSummary" class="section">
-      <div class="kpi-grid" id="kpiContainer"></div>
-      <div class="card">
-        <h3>Desglose de Egresos por Categoría</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Categoría</th><th>Total (Bs)</th><th>Pagado (Bs)</th><th>Pendiente (Bs)</th></tr>
-            </thead>
-            <tbody id="expenseSummaryBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. PROVEEDORES Y LOGÍSTICA -->
-    <section id="tabExpenses" class="section">
-      <div class="card">
-        <h3>Registrar Gasto de Proveedor o Insumo</h3>
-        <form onsubmit="addExpense(event)">
-          <div class="form-grid">
-            <label>Categoría
-              <select id="expCat" onchange="toggleExpenseSubtype()">
-                <option value="Alquiler del local">Alquiler del local</option>
-                <option value="Comidas del retiro">Comidas del retiro</option>
-                <option value="Logística y Traslados">Logística y Traslados</option>
-                <option value="Materiales e insumos">Materiales e insumos (leña, agua, té, café)</option>
-                <option value="Otros gastos">Otros gastos</option>
-              </select>
-            </label>
-            <label id="expSubtypeLabel" class="hidden">Tipo de traslado
-              <select id="expSubtype">
-                <option value="Transporte de materiales">Transporte de materiales</option>
-                <option value="Pasajes (otra ciudad)">Pasajes (otra ciudad)</option>
-                <option value="Traslado mixto (equipo + carga)">Traslado mixto (equipo + carga)</option>
-              </select>
-            </label>
-            <label>Concepto / Proveedor *
-              <input id="expConcept" required placeholder="Ej. 3 cargas de leña, 10 bidones agua, Alquiler quinta...">
-            </label>
-            <label>Monto (Bs) *
-              <input id="expAmount" type="number" min="0" step="0.5" required>
-            </label>
-            <label>Estado de pago
-              <select id="expPaid">
-                <option value="true">Pagado</option>
-                <option value="false">Pendiente de pago</option>
-              </select>
-            </label>
-            <label>Notas / Contacto proveedor
-              <input id="expNotes" placeholder="Opcional">
-            </label>
-          </div>
-          <div class="row-actions">
-            <button type="submit" class="btn-primary">Agregar Gasto</button>
-          </div>
+          <label>Detalle / Proveedor *<input id="expDesc" required placeholder="Ej. 3 cargas de leña / Pasajes"></label>
+          <label>Monto (Bs) *<input id="expAmount" type="number" min="0" step="0.5" required></label>
+          <label>Estado
+            <select id="expStatus"><option value="Pagado">Pagado</option><option value="Pendiente">Pendiente</option></select>
+          </label>
+          <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn">Agregar Gasto</button></div>
         </form>
-      </div>
-
-      <div class="card">
-        <h3>Detalle de Proveedores e Insumos</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Categoría</th><th>Concepto</th><th>Monto (Bs)</th><th>Estado</th><th>Acciones</th></tr>
-            </thead>
-            <tbody id="expTableBody"></tbody>
-          </table>
-        </div>
+        <table style="margin-top:14px;">
+          <thead><tr><th>Categoría</th><th>Detalle</th><th>Monto</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="expTable"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 4. EQUIPO -->
+    <!-- EQUIPO -->
     <section id="tabTeam" class="section">
       <div class="card">
-        <h3>Registrar Asistente del Retiro</h3>
-        <form onsubmit="addTeamMember(event)">
-          <div class="form-grid">
-            <label>Nombre completo *
-              <input id="teamName" required>
-            </label>
-            <label>Rol
-              <select id="teamRole">
-                <option value="Sahumador/a">Sahumador/a</option>
-                <option value="Hombre de Fuego">Hombre de Fuego</option>
-                <option value="Ayudante General">Ayudante General</option>
-                <option value="Cocina / Logística">Cocina / Logística</option>
-              </select>
-            </label>
-            <label>Teléfono
-              <input id="teamPhone">
-            </label>
-            <label>Honorarios (Bs)
-              <input id="teamHon" type="number" min="0" value="0">
-            </label>
-            <label>Viáticos / Pasajes / Estadía (Bs)
-              <input id="teamAllow" type="number" min="0" value="0">
-            </label>
-            <label>Estado
-              <select id="teamPaid">
-                <option value="false">Pendiente</option>
-                <option value="true">Pagado</option>
-              </select>
-            </label>
-          </div>
-          <div class="row-actions">
-            <button type="submit" class="btn-primary">Agregar al Equipo</button>
-          </div>
+        <h3>Equipo de Servicio y Apoyo</h3>
+        <form class="grid" onsubmit="addTeamMember(event)">
+          <label>Nombre *<input id="teamName" required></label>
+          <label>Rol
+            <select id="teamRole">
+              <option>Co-facilitador(a)</option>
+              <option>Sahumador(a)</option>
+              <option>Hombre de Fuego</option>
+              <option>Ayudante</option>
+            </select>
+          </label>
+          <label>Honorarios (Bs)<input id="teamFee" type="number" min="0" value="0"></label>
+          <label>Viáticos / Pasajes (Bs)<input id="teamViatic" type="number" min="0" value="0"></label>
+          <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn">Agregar al Equipo</button></div>
         </form>
-      </div>
-
-      <div class="card">
-        <h3>Equipo Asignado</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Nombre</th><th>Rol</th><th>Honorarios</th><th>Viáticos</th><th>Total (Bs)</th><th>Estado</th><th>Acciones</th></tr>
-            </thead>
-            <tbody id="teamTableBody"></tbody>
-          </table>
-        </div>
+        <table style="margin-top:14px;">
+          <thead><tr><th>Nombre</th><th>Rol</th><th>Honorarios</th><th>Viáticos</th><th>Total</th><th></th></tr></thead>
+          <tbody id="teamTable"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 5. CHECKLIST FÍSICO -->
-    <section id="tabChecklist" class="section">
+    <!-- INVENTARIO -->
+    <section id="tabInv" class="section">
       <div class="card">
-        <h3>Inventario Físico y Equipamiento</h3>
-        <p class="muted">Verifica elementos retornables (sahumadores, ollas, botiquín) y consumibles antes de salir al retiro.</p>
-        <form onsubmit="addChecklistItem(event)" class="row-actions" style="margin-top:0.5rem;">
-          <input id="chkName" required placeholder="Ej. 4 Sahumadores de barro, Botiquín, 20 kg carbón..." style="flex:1; min-width:220px;">
-          <select id="chkType">
-            <option value="Retornable">Retornable (ida y vuelta)</option>
-            <option value="Consumible">Consumible</option>
-          </select>
-          <button type="submit" class="btn-primary">Agregar Ítem</button>
+        <h3>Checklist Físico de Materiales e Insumos</h3>
+        <form class="row-flex" onsubmit="addChecklistItem(event)" style="margin-bottom:12px;">
+          <input id="chkText" required placeholder="Ej. 10 bidones de agua, leña seca, copal, té y café..." style="flex:1;">
+          <button type="submit" class="btn">Añadir Ítem</button>
         </form>
-        <div class="table-wrap" style="margin-top:1rem;">
-          <table>
-            <thead>
-              <tr><th>Listo</th><th>Ítem</th><th>Tipo</th><th>Acción</th></tr>
-            </thead>
-            <tbody id="chkTableBody"></tbody>
-          </table>
-        </div>
+        <div id="chkList"></div>
       </div>
     </section>
 
-    <!-- 6. PROGRAMA Y DATOS DEL RETIRO -->
+    <!-- PLAN FLEXIBLE -->
     <section id="tabPlan" class="section">
       <div class="card">
-        <h3>Configuración General del Retiro / Taller</h3>
-        <p class="muted">Estos datos se muestran en el formulario público para que los solicitantes elijan el retiro.</p>
-        <div class="form-grid">
-          <label>Nombre del Retiro / Taller
-            <input id="retName" onchange="updateRetreatMeta()">
-          </label>
-          <label>Ciudad / Lugar
-            <input id="retLocation" placeholder="Ej. Samaipata, Santa Cruz" onchange="updateRetreatMeta()">
-          </label>
-          <label>Fechas
-            <input id="retDates" placeholder="Ej. 15 al 17 de Enero 2027" onchange="updateRetreatMeta()">
-          </label>
-          <label>Aporte / Costo por participante (Bs)
-            <input id="retPrice" type="number" min="0" onchange="updateRetreatMeta()">
-          </label>
-          <label>Cupo máximo de participantes
-            <input id="retCapacity" type="number" min="1" onchange="updateRetreatMeta()">
-          </label>
-          <label>Duración calculada automáticamente
-            <input id="retDurationCalc" readonly style="background:var(--surface-alt); font-weight:700;">
-          </label>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Programa / Cronograma por Bloques</h3>
-        <form onsubmit="addScheduleBlock(event)">
-          <div class="form-grid">
-            <label>Día (Número)
-              <input id="schDay" type="number" min="1" value="1" required>
-            </label>
-            <label>Hora inicio
-              <input id="schStart" type="time" value="08:00" required>
-            </label>
-            <label>Hora fin
-              <input id="schEnd" type="time" value="10:00" required>
-            </label>
-            <label>Actividad / Ceremonia *
-              <input id="schTitle" required placeholder="Ej. Encendido del Fuego Sagrado y Círculo de Palabra">
-            </label>
-            <label>Responsable
-              <input id="schResp" placeholder="Ej. Abuela Carmiña / Hombre de Fuego">
-            </label>
-          </div>
-          <div class="row-actions">
-            <button type="submit" class="btn-primary">Agregar Bloque al Programa</button>
-          </div>
+        <h3>Flujo y Plan Flexible del Retiro</h3>
+        <p class="muted">Espacio abierto a las energías y vibración del grupo, sin horarios rígidos ni estructura cerrada.</p>
+        <form class="grid" onsubmit="addPlanBlock(event)">
+          <label>Día / Jornada<input id="planDay" placeholder="Ej. Día 1 · Apertura" required></label>
+          <label>Momento Energético<input id="planMoment" placeholder="Ej. Mañana / Círculo de Fuego / Noche" required></label>
+          <label style="grid-column:1 / -1;">Intención o Actividad Fluida *<input id="planAct" placeholder="Ej. Encendido del fuego sagrado, sahúmo de limpieza y apertura de palabra" required></label>
+          <div><button type="submit" class="btn">Agregar Momento</button></div>
         </form>
-
-        <div class="table-wrap" style="margin-top:1rem;">
-          <table>
-            <thead>
-              <tr><th>Día</th><th>Horario</th><th>Duración</th><th>Actividad</th><th>Responsable</th><th>Acción</th></tr>
-            </thead>
-            <tbody id="schTableBody"></tbody>
-          </table>
-        </div>
+        <table style="margin-top:14px;">
+          <thead><tr><th>Jornada</th><th>Momento</th><th>Intención / Vivencia</th><th></th></tr></thead>
+          <tbody id="planTable"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 7. CONFIGURACIÓN -->
-    <section id="tabConfig" class="section">
+    <!-- CONFIGURACION -->
+    <section id="tabCfg" class="section">
       <div class="card">
-        <h3>Conexión Google Sheets y Seguridad</h3>
-        <div class="form-grid">
-          <label style="grid-column: 1 / -1;">URL de Google Apps Script (/exec)
-            <input id="sheetsUrl" onchange="saveSheetsUrl()">
+        <h3>Conexión con Google Sheets y Seguridad</h3>
+        <div class="grid">
+          <label style="grid-column:1/-1;">URL de Google Apps Script (/exec)
+            <input id="sheetsUrl" onchange="saveConfig()">
           </label>
           <label>Contraseña del Encargado
-            <input id="adminPassInput" type="text" onchange="saveAdminPassword()">
+            <input id="adminPassInput" type="text" onchange="saveConfig()">
           </label>
         </div>
-        <div class="row-actions">
-          <button class="btn-primary" onclick="syncToCloud(false)">Subir datos actuales a Sheets</button>
-          <button class="btn-accent" onclick="syncFromCloud()">Descargar datos desde Sheets</button>
-          <button class="btn-outline" onclick="exportJson()">Exportar Respaldo JSON</button>
-          <label class="btn-outline" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
-            Importar JSON
-            <input type="file" accept=".json" onchange="importJson(event)" style="display:none;">
-          </label>
+        <div class="row-flex" style="margin-top:14px;">
+          <button class="btn" onclick="syncFromCloud()">Cargar desde Sheets</button>
+          <button class="btn btn-sage" onclick="syncToCloud(false)">Subir todo a Sheets</button>
+          <button class="btn btn-ghost" onclick="exportJSON()">Respaldo JSON</button>
         </div>
       </div>
     </section>
   </div>
 </div>
 
-<!-- MODAL LOGIN ENCARGADO -->
-<div id="loginModal" class="modal-backdrop">
-  <div class="modal" style="max-width:380px;">
-    <h3>Acceso para Encargado</h3>
-    <p class="muted">Ingresa la contraseña administrativa para gestionar inscripciones, confirmaciones y finanzas.</p>
-    <form onsubmit="handleAdminLogin(event)">
-      <label>Contraseña
-        <input id="loginPasswordField" type="password" required placeholder="••••••••">
-      </label>
-      <div class="row-actions" style="justify-content:flex-end;">
-        <button type="button" class="btn-outline" onclick="closeModal('loginModal')">Cancelar</button>
-        <button type="submit" class="btn-primary">Ingresar</button>
-      </div>
-    </form>
+<!-- MODAL LOGIN -->
+<div id="loginModal" class="modal-bg">
+  <div class="modal">
+    <h3>Acceso Encargado</h3>
+    <p class="muted">Ingresa la contraseña para gestionar retiros, pagos y logística.</p>
+    <input id="loginPass" type="password" placeholder="Contraseña" style="width:100%;margin-bottom:12px;" onkeydown="if(event.key==='Enter')checkLogin()">
+    <div class="row-flex" style="justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('loginModal')">Cancelar</button>
+      <button class="btn" onclick="checkLogin()">Entrar</button>
+    </div>
   </div>
 </div>
 
-<!-- MODAL FICHA PARTICIPANTE -->
-<div id="partModal" class="modal-backdrop">
+<!-- MODAL CREAR / EDITAR RETIRO -->
+<div id="retreatModal" class="modal-bg">
   <div class="modal">
-    <h3 id="modalPartTitle">Ficha de Participante</h3>
-    <div id="modalPartBody"></div>
-    <div class="row-actions" style="justify-content:flex-end;">
-      <button class="btn-outline" onclick="closeModal('partModal')">Cerrar</button>
+    <h3 id="retreatModalTitle">Configurar Retiro / Taller</h3>
+    <div class="grid">
+      <label style="grid-column:1/-1;">Nombre del Retiro / Taller *<input id="rName" placeholder="Ej. Retiro Elemento Fuego · Samaipata"></label>
+      <label>Elemento Principal
+        <select id="rElement">
+          <option value="Agua">Agua</option>
+          <option value="Aire">Aire</option>
+          <option value="Fuego">Fuego</option>
+          <option value="Tierra">Tierra</option>
+          <option value="Éter">Éter (Cierre Sahumadores)</option>
+          <option value="Integral">Integral / Varios Elementos</option>
+        </select>
+      </label>
+      <label>Estado del Retiro
+        <select id="rActive">
+          <option value="true">Activo (Abierto al público)</option>
+          <option value="false">Inactivo (Histórico / Cerrado)</option>
+        </select>
+      </label>
+      <label>Ciudad / Lugar<input id="rPlace" placeholder="Ej. Samaipata"></label>
+      <label>Fechas referenciales<input id="rDates" placeholder="Ej. 15 al 17 de Enero"></label>
+      <label>Aporte / Costo (Bs)<input id="rPrice" type="number" min="0" value="500"></label>
+      <label>Cupo máximo<input id="rCap" type="number" min="1" value="20"></label>
+    </div>
+    <div class="row-flex" style="justify-content:flex-end; margin-top:14px;">
+      <button class="btn btn-ghost" onclick="closeModal('retreatModal')">Cancelar</button>
+      <button class="btn" onclick="saveRetreatModal()">Guardar Retiro</button>
     </div>
   </div>
 </div>
 
 <script>
 const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzQx0XkOPPz4UI2XpXGtisHXS6jqyfVmWb7psG6jGl_PftEN-xcgp-MZpmNZV8Qn4ib/exec";
-const DEFAULT_ADMIN_PASS = "carmina2026";
-const STORAGE_KEY = "retiros_carmina_v2";
-const URL_KEY = "retiros_carmina_url_v2";
-const PASS_KEY = "retiros_carmina_pass_v2";
+const STORAGE_KEY = "abuela_carmina_v4";
+let isEditingRetreat = false;
 
-let isAdmin = false;
-let state = { activeId: "", retreats: [] };
+let state = {
+  sheetsUrl: DEFAULT_SHEETS_URL,
+  adminPass: "carmina2026",
+  activeId: "r1",
+  retreats: [
+    {
+      id: "r1",
+      name: "Retiro del Elemento Fuego",
+      element: "Fuego",
+      active: true,
+      place: "Samaipata",
+      dates: "Próximo encuentro",
+      price: 550,
+      capacity: 20,
+      participants: [],
+      expenses: [],
+      team: [],
+      checklist: [
+        { text: "Leña seca para el fuego sagrado", done: false },
+        { text: "Bidones de agua potable", done: false },
+        { text: "Té, café y hierbas para sahumar", done: false }
+      ],
+      plan: [
+        { day: "Día 1", moment: "Apertura", activity: "Encendido del fuego, sahúmo de limpieza y círculo de bienvenida" },
+        { day: "Día 2", moment: "Profundización", activity: "Trabajo energético con el elemento según la vibración del grupo" }
+      ]
+    }
+  ]
+};
 
-function defaultRetreat(name = "Retiro de los Elementos — Edición Actual") {
-  return {
-    id: "ret-" + Date.now(),
-    name: name,
-    location: "Santa Cruz / Por confirmar",
-    dates: "Próxima fecha",
-    price: 500,
-    capacity: 25,
-    participants: [],
-    expenses: [],
-    team: [],
-    checklist: [
-      { id: "c1", name: "Sahumadores y carbón vegetal", type: "Retornable", done: false },
-      { id: "c2", name: "Botiquín de primeros auxilios", type: "Retornable", done: false },
-      { id: "c3", name: "Leña seca y bidones de agua", type: "Consumible", done: false }
-    ],
-    schedule: [
-      { id: "s1", day: 1, start: "09:00", end: "12:00", title: "Apertura y Encendido del Fuego", resp: "Abuela Carmiña" }
-    ]
-  };
-}
-
-function getSheetsUrl() {
-  const saved = localStorage.getItem(URL_KEY);
-  return (saved && saved.trim()) ? saved.trim() : DEFAULT_SHEETS_URL;
-}
-
-function getAdminPassword() {
-  return localStorage.getItem(PASS_KEY) || DEFAULT_ADMIN_PASS;
-}
-
-function setSyncStatus(msg) {
-  document.getElementById("syncStatus").textContent = msg;
-}
-
-async function init() {
+function init() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
-    try { state = JSON.parse(saved); } catch(e) {}
+    try {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+      if (!state.sheetsUrl) state.sheetsUrl = DEFAULT_SHEETS_URL;
+    } catch (e) {}
   }
-  if (!state.retreats || !state.retreats.length) {
-    const r = defaultRetreat();
-    state = { activeId: r.id, retreats: [r] };
-  }
-  if (!state.activeId) state.activeId = state.retreats[0].id;
-
-  document.getElementById("sheetsUrl").value = getSheetsUrl();
-  document.getElementById("adminPassInput").value = getAdminPassword();
-  renderPublicView();
-
-  // Cargar datos más recientes desde Google Sheets al iniciar
-  await syncFromCloud(true);
+  state.retreats.forEach(r => { if (typeof r.active === "undefined") r.active = true; if (!r.element) r.element = "Fuego"; });
+  renderAll();
+  syncFromCloud(true);
 }
 
 function current() {
   return state.retreats.find(r => r.id === state.activeId) || state.retreats[0];
 }
 
-function saveLocal(autoCloud = true) {
+function saveState(pushCloud = true) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   renderAll();
-  if (autoCloud) syncToCloud(true);
+  if (pushCloud && state.sheetsUrl) syncToCloud(true);
 }
 
-/* ==================== SINCRONIZACIÓN GOOGLE SHEETS ==================== */
-async function syncToCloud(silent = false) {
-  const url = getSheetsUrl();
-  if (!url) return;
-  setSyncStatus("Guardando...");
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      redirect: "follow",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "save_all", data: state })
-    });
-    const text = await res.text();
-    const json = JSON.parse(text);
-    if (json.status === "ok") {
-      setSyncStatus("Sheets sincronizado ✓");
-      if (!silent) alert("Datos guardados en Google Sheets correctamente.");
-    } else {
-      throw new Error(json.message || "Error");
-    }
-  } catch (e) {
-    setSyncStatus("Sin conexión Sheets");
-    if (!silent) alert("No se pudo conectar con Google Sheets: " + e.message);
+function renderAll() {
+  // Public select (only active retreats)
+  const activeRetreats = state.retreats.filter(r => r.active);
+  const pubSel = document.getElementById("pubRetreatSelect");
+  const noAlert = document.getElementById("noActiveAlert");
+  const pubForm = document.getElementById("publicForm");
+  if (!activeRetreats.length) {
+    noAlert.classList.remove("hidden");
+    pubForm.classList.add("hidden");
+  } else {
+    noAlert.classList.add("hidden");
+    pubForm.classList.remove("hidden");
+    const prev = pubSel.value;
+    pubSel.innerHTML = activeRetreats.map(r => `<option value="${r.id}">${r.name} (${r.element}) — ${r.place}</option>`).join("");
+    if (activeRetreats.some(r => r.id === prev)) pubSel.value = prev;
+    updatePublicRetreatInfo();
   }
-}
 
-async function syncFromCloud(silent = false) {
-  const url = getSheetsUrl();
-  if (!url) return;
-  setSyncStatus("Sincronizando...");
-  try {
-    const res = await fetch(url, { method: "GET", redirect: "follow" });
-    const text = await res.text();
-    const json = JSON.parse(text);
-    if (json.status === "ok" && json.data && json.data.retreats && json.data.retreats.length) {
-      state = json.data;
-      if (!state.activeId) state.activeId = state.retreats[0].id;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderPublicView();
-      if (isAdmin) renderAll();
-      setSyncStatus("Sheets conectado ✓");
-      if (!silent) alert("Datos actualizados desde Google Sheets.");
-    } else if (json.status === "empty") {
-      setSyncStatus("Sheets listo (nuevo)");
-      if (!silent) alert("La hoja de cálculo está lista pero aún no tiene registros.");
-    } else {
-      throw new Error(json.message || "Respuesta inesperada");
-    }
-  } catch (e) {
-    setSyncStatus("Modo local");
-    if (!silent) alert("Error al leer Google Sheets: " + e.message);
-  }
-}
+  // Admin select (all retreats: active + inactive history)
+  const admSel = document.getElementById("adminRetreatSelect");
+  admSel.innerHTML = state.retreats.map(r => `<option value="${r.id}">${r.active ? "🟢" : "⚪ [Histórico]"} ${r.name} (${r.element})</option>`).join("");
+  admSel.value = current().id;
 
-function saveSheetsUrl() {
-  const val = document.getElementById("sheetsUrl").value.trim();
-  localStorage.setItem(URL_KEY, val || DEFAULT_SHEETS_URL);
-  alert("URL de Google Sheets actualizada.");
-}
+  const r = current();
+  const badge = document.getElementById("retreatStatusBadge");
+  badge.textContent = r.active ? "Activo · Abierto" : "Inactivo · Histórico";
+  badge.className = "badge " + (r.active ? "b-ok" : "b-off");
 
-function saveAdminPassword() {
-  const val = document.getElementById("adminPassInput").value.trim();
-  if (val) {
-    localStorage.setItem(PASS_KEY, val);
-    alert("Contraseña del encargado actualizada.");
-  }
-}
+  document.getElementById("sheetsUrl").value = state.sheetsUrl || "";
+  document.getElementById("adminPassInput").value = state.adminPass || "carmina2026";
 
-/* ==================== VISTA PÚBLICA (INSCRIPCIÓN) ==================== */
-function renderPublicView() {
-  const sel = document.getElementById("pubRetreatSelect");
-  sel.innerHTML = state.retreats.map(r =>
-    `<option value="${r.id}" ${r.id === state.activeId ? "selected" : ""}>${esc(r.name)}</option>`
-  ).join("");
-  updatePublicRetreatInfo();
+  renderParticipants();
+  renderFormacion();
+  renderFinances();
+  renderTeam();
+  renderChecklist();
+  renderPlan();
 }
 
 function updatePublicRetreatInfo() {
-  const id = document.getElementById("pubRetreatSelect").value;
-  const r = state.retreats.find(x => x.id === id) || state.retreats[0];
+  const r = state.retreats.find(x => x.id === document.getElementById("pubRetreatSelect").value);
   if (!r) return;
-  const activeCount = (r.participants || []).filter(p => !p.waitlist).length;
-  const cap = Number(r.capacity) || 20;
-  const remaining = Math.max(0, cap - activeCount);
-  const statusCupo = remaining > 0
-    ? `<span class="pill pill-ok">Cupos disponibles: ${remaining}</span>`
-    : `<span class="pill pill-warn">Cupo lleno (se registrará en Lista de Espera)</span>`;
-
-  document.getElementById("pubRetreatDetails").innerHTML = `
-    <strong>${esc(r.name)}</strong><br>
-    <span><strong>Lugar:</strong> ${esc(r.location || "Por definir")} &nbsp;|&nbsp; <strong>Fechas:</strong> ${esc(r.dates || "Por definir")}</span><br>
-    <span><strong>Aporte:</strong> Bs ${Number(r.price || 0).toFixed(2)} &nbsp;|&nbsp; ${statusCupo}</span>
-  `;
+  const confirmed = r.participants.filter(p => !p.waitlist).length;
+  const avail = Math.max(0, r.capacity - confirmed);
+  document.getElementById("pubRetreatDetails").innerHTML = `<strong>Lugar:</strong> ${r.place} · <strong>Fechas:</strong> ${r.dates} · <strong>Aporte:</strong> Bs ${r.price} · <strong>Cupos disponibles:</strong> ${avail > 0 ? avail : "Lista de espera"}`;
 }
 
-async function submitPublicRegistration(e) {
+function submitPublicRegistration(e) {
   e.preventDefault();
-  const btn = document.getElementById("btnSubmitPublic");
-  btn.disabled = true;
-  btn.textContent = "Enviando solicitud...";
-
-  const retreatId = document.getElementById("pubRetreatSelect").value;
-  const r = state.retreats.find(x => x.id === retreatId) || state.retreats[0];
-  const participant = {
-    id: "p-" + Date.now(),
+  const r = state.retreats.find(x => x.id === document.getElementById("pubRetreatSelect").value);
+  if (!r) return;
+  const confirmed = r.participants.filter(p => !p.waitlist).length;
+  const paid = Number(document.getElementById("pubPaid").value) || 0;
+  const p = {
+    id: "p" + Date.now(),
     name: document.getElementById("pubName").value.trim(),
     phone: document.getElementById("pubPhone").value.trim(),
-    fee: Number(r.price || 0),
-    paid: Number(document.getElementById("pubPaid").value || 0),
-    emergency: document.getElementById("pubEmergency").value.trim(),
+    city: document.getElementById("pubCity").value.trim(),
+    paid,
     allergies: document.getElementById("pubAllergies").value.trim() || "Ninguna",
     medical: document.getElementById("pubMedical").value.trim() || "Ninguna",
-    confirmed: false,
-    waitlist: false,
-    createdAt: new Date().toLocaleString("es-BO")
+    emergName: document.getElementById("pubEmergName").value.trim(),
+    emergPhone: document.getElementById("pubEmergPhone").value.trim(),
+    waitlist: confirmed >= r.capacity,
+    confirmedByAdmin: false
   };
+  r.participants.push(p);
+  saveState(true);
+  const rec = document.getElementById("publicReceipt");
+  rec.classList.remove("hidden");
+  rec.innerHTML = `<strong>¡Solicitud enviada con éxito, ${p.name}!</strong><br>Retiro: ${r.name} · Abono registrado: Bs ${p.paid} · Saldo: Bs ${Math.max(0, r.price - p.paid)}.<br>${p.waitlist ? "<em>Nota: El cupo está lleno; quedaste en lista de espera prioritaria.</em>" : "Pronto recibirás confirmación por WhatsApp."}`;
+  e.target.reset();
+  updatePublicRetreatInfo();
+}
 
-  let inWaitlist = false;
-  try {
-    const res = await fetch(getSheetsUrl(), {
-      method: "POST",
-      redirect: "follow",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "register_participant",
-        retreatId: r.id,
-        retreatName: r.name,
-        participant: participant
-      })
-    });
-    const json = await res.json();
-    if (json.status === "ok") {
-      inWaitlist = !!json.waitlist;
-      if (json.data) {
-        state = json.data;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      }
-      setSyncStatus("Solicitud enviada ✓");
-    } else {
-      throw new Error(json.message || "Error al registrar");
-    }
-  } catch (err) {
-    // Respaldo local si fallara red
-    const activeCount = (r.participants || []).filter(p => !p.waitlist).length;
-    participant.waitlist = activeCount >= (Number(r.capacity) || 20);
-    inWaitlist = participant.waitlist;
-    r.participants.push(participant);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  document.getElementById("publicFormContainer").classList.add("hidden");
-  document.getElementById("publicReceiptContainer").classList.remove("hidden");
-  document.getElementById("receiptSummary").innerHTML = `
-    <strong>Participante:</strong> ${esc(participant.name)}<br>
-    <strong>Retiro / Taller:</strong> ${esc(r.name)}<br>
-    <strong>Abono declarado:</strong> Bs ${participant.paid.toFixed(2)}<br>
-    <strong>Estado:</strong> ${inWaitlist ? "En Lista de Espera" : "Solicitud Recibida (Pendiente de confirmación)"}
+function renderParticipants() {
+  const r = current();
+  const totalCollected = r.participants.reduce((s, p) => s + (Number(p.paid) || 0), 0);
+  const pending = r.participants.reduce((s, p) => s + Math.max(0, r.price - (Number(p.paid) || 0)), 0);
+  document.getElementById("partKpis").innerHTML = `
+    <div class="kpi"><small>Inscritos / Cupo</small><strong>${r.participants.length} / ${r.capacity}</strong></div>
+    <div class="kpi"><small>Recaudado</small><strong>Bs ${totalCollected}</strong></div>
+    <div class="kpi"><small>Por Cobrar</small><strong>Bs ${pending}</strong></div>
   `;
-
-  btn.disabled = false;
-  btn.textContent = "Enviar Solicitud de Inscripción";
+  document.getElementById("partTable").innerHTML = r.participants.map((p, i) => {
+    const saldo = Math.max(0, r.price - (Number(p.paid) || 0));
+    const waText = encodeURIComponent(`Hola ${p.name}, desde la Escuela de la Abuela Carmiña confirmamos tu inscripción al *${r.name}* (${r.place}). Abono: Bs ${p.paid}. Saldo pendiente: Bs ${saldo}. ¡Te esperamos!`);
+    return `<tr>
+      <td><strong>${p.name}</strong><br><span class="muted">${p.city || ""}</span></td>
+      <td>${p.phone}</td>
+      <td>Pagado: <strong>Bs ${p.paid}</strong><br><span class="muted">Saldo: Bs ${saldo}</span></td>
+      <td><small>Alergias: ${p.allergies}<br>Salud: ${p.medical}<br>Emerg: ${p.emergName} (${p.emergPhone})</small></td>
+      <td><span class="badge ${p.waitlist ? 'b-warn' : 'b-ok'}">${p.waitlist ? 'Lista Espera' : 'Confirmado'}</span></td>
+      <td class="row-flex">
+        <a class="btn btn-sage btn-sm" style="text-decoration:none;" target="_blank" href="https://wa.me/591${p.phone.replace(/\D/g,'')}?text=${waText}">WhatsApp</a>
+        <button class="btn btn-ghost btn-sm" onclick="editPayment(${i})">Abono</button>
+        <button class="btn btn-danger btn-sm" onclick="delItem('participants',${i})">✕</button>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">Aún no hay participantes registrados en este retiro.</td></tr>`;
 }
 
-function resetPublicForm() {
-  document.getElementById("publicRegForm").reset();
-  document.getElementById("publicReceiptContainer").classList.add("hidden");
-  document.getElementById("publicFormContainer").classList.remove("hidden");
-  renderPublicView();
+function renderFormacion() {
+  const map = {};
+  const reqElements = ["Agua", "Aire", "Fuego", "Tierra", "Éter"];
+  state.retreats.forEach(r => {
+    r.participants.forEach(p => {
+      const key = p.name.trim().toLowerCase();
+      if (!map[key]) map[key] = { name: p.name.trim(), retreats: [], elements: new Set() };
+      map[key].retreats.push(r.name);
+      if (reqElements.includes(r.element)) map[key].elements.add(r.element);
+    });
+  });
+  const rows = Object.values(map);
+  document.getElementById("formacionTable").innerHTML = rows.map(u => {
+    const done = reqElements.filter(el => u.elements.has(el));
+    const ready = done.length === 5;
+    return `<tr>
+      <td><strong>${u.name}</strong></td>
+      <td>${u.retreats.join(", ")}</td>
+      <td>${done.length ? done.join(" · ") : "Sin elemento específico"}</td>
+      <td><span class="badge ${ready ? 'b-ok' : 'b-warn'}">${done.length}/5 ${ready ? '· Listo Sahumador(a)' : ''}</span></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="4" class="muted">Sin registros históricos todavía.</td></tr>`;
 }
 
-/* ==================== ACCESO ENCARGADO ==================== */
-function openLoginModal() {
-  document.getElementById("loginPasswordField").value = "";
-  document.getElementById("loginModal").classList.add("open");
-  setTimeout(() => document.getElementById("loginPasswordField").focus(), 50);
+function renderFinances() {
+  const r = current();
+  const income = r.participants.reduce((s, p) => s + (Number(p.paid) || 0), 0);
+  const expTotal = r.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const teamTotal = r.team.reduce((s, t) => s + (Number(t.fee) || 0) + (Number(t.viatic) || 0), 0);
+  const net = income - expTotal - teamTotal;
+  document.getElementById("finKpis").innerHTML = `
+    <div class="kpi"><small>Ingresos Cobrados</small><strong>Bs ${income}</strong></div>
+    <div class="kpi"><small>Gastos Proveedores</small><strong>Bs ${expTotal}</strong></div>
+    <div class="kpi"><small>Equipo y Viáticos</small><strong>Bs ${teamTotal}</strong></div>
+    <div class="kpi"><small>Balance Neto</small><strong>Bs ${net}</strong></div>
+  `;
+  document.getElementById("expTable").innerHTML = r.expenses.map((e, i) => `<tr>
+    <td>${e.cat}</td><td>${e.desc}</td><td>Bs ${e.amount}</td>
+    <td><span class="badge ${e.status==='Pagado'?'b-ok':'b-warn'}">${e.status}</span></td>
+    <td><button class="btn btn-danger btn-sm" onclick="delItem('expenses',${i})">✕</button></td>
+  </tr>`).join("") || `<tr><td colspan="5" class="muted">Sin gastos registrados.</td></tr>`;
 }
 
-function handleAdminLogin(e) {
+function renderTeam() {
+  const r = current();
+  document.getElementById("teamTable").innerHTML = r.team.map((t, i) => `<tr>
+    <td><strong>${t.name}</strong></td><td>${t.role}</td><td>Bs ${t.fee}</td><td>Bs ${t.viatic}</td>
+    <td><strong>Bs ${(Number(t.fee)||0)+(Number(t.viatic)||0)}</strong></td>
+    <td><button class="btn btn-danger btn-sm" onclick="delItem('team',${i})">✕</button></td>
+  </tr>`).join("") || `<tr><td colspan="6" class="muted">Sin integrantes registrados.</td></tr>`;
+}
+
+function renderChecklist() {
+  const r = current();
+  document.getElementById("chkList").innerHTML = r.checklist.map((c, i) => `
+    <div class="row-flex" style="justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
+      <label style="flex-direction:row; align-items:center; cursor:pointer; font-weight:500;">
+        <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleChk(${i})">
+        <span style="${c.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${c.text}</span>
+      </label>
+      <button class="btn btn-danger btn-sm" onclick="delItem('checklist',${i})">✕</button>
+    </div>
+  `).join("") || `<p class="muted">Lista vacía.</p>`;
+}
+
+function renderPlan() {
+  const r = current();
+  document.getElementById("planTable").innerHTML = r.plan.map((p, i) => `<tr>
+    <td><strong>${p.day}</strong></td><td>${p.moment}</td><td>${p.activity}</td>
+    <td><button class="btn btn-danger btn-sm" onclick="delItem('plan',${i})">✕</button></td>
+  </tr>`).join("") || `<tr><td colspan="4" class="muted">Sin momentos registrados.</td></tr>`;
+}
+
+function addManualParticipant() {
+  const name = prompt("Nombre completo del participante:");
+  if (!name) return;
+  const phone = prompt("WhatsApp:") || "";
+  const paid = Number(prompt("Monto abonado (Bs):", "0")) || 0;
+  current().participants.push({
+    id: "p" + Date.now(), name: name.trim(), phone, city: "", paid,
+    allergies: "Ninguna", medical: "Ninguna", emergName: "-", emergPhone: "-", waitlist: false
+  });
+  saveState(true);
+}
+
+function editPayment(i) {
+  const p = current().participants[i];
+  const val = prompt(`Monto total pagado por ${p.name} (Costo: Bs ${current().price}):`, p.paid);
+  if (val === null) return;
+  p.paid = Number(val) || 0;
+  saveState(true);
+}
+
+function addExpense(e) {
   e.preventDefault();
-  const entered = document.getElementById("loginPasswordField").value;
-  if (entered === getAdminPassword()) {
-    isAdmin = true;
+  current().expenses.push({
+    cat: document.getElementById("expCat").value,
+    desc: document.getElementById("expDesc").value.trim(),
+    amount: Number(document.getElementById("expAmount").value) || 0,
+    status: document.getElementById("expStatus").value
+  });
+  e.target.reset();
+  saveState(true);
+}
+
+function addTeamMember(e) {
+  e.preventDefault();
+  current().team.push({
+    name: document.getElementById("teamName").value.trim(),
+    role: document.getElementById("teamRole").value,
+    fee: Number(document.getElementById("teamFee").value) || 0,
+    viatic: Number(document.getElementById("teamViatic").value) || 0
+  });
+  e.target.reset();
+  saveState(true);
+}
+
+function addChecklistItem(e) {
+  e.preventDefault();
+  current().checklist.push({ text: document.getElementById("chkText").value.trim(), done: false });
+  e.target.reset();
+  saveState(true);
+}
+
+function toggleChk(i) {
+  current().checklist[i].done = !current().checklist[i].done;
+  saveState(true);
+}
+
+function addPlanBlock(e) {
+  e.preventDefault();
+  current().plan.push({
+    day: document.getElementById("planDay").value.trim(),
+    moment: document.getElementById("planMoment").value.trim(),
+    activity: document.getElementById("planAct").value.trim()
+  });
+  e.target.reset();
+  saveState(true);
+}
+
+function delItem(key, i) {
+  if (!confirm("¿Eliminar este registro?")) return;
+  current()[key].splice(i, 1);
+  saveState(true);
+}
+
+function openRetreatModal(edit) {
+  isEditingRetreat = edit;
+  const r = current();
+  document.getElementById("retreatModalTitle").textContent = edit ? "Editar Retiro / Cambiar Estado" : "Nuevo Retiro / Taller";
+  document.getElementById("rName").value = edit ? r.name : "";
+  document.getElementById("rElement").value = edit ? r.element : "Fuego";
+  document.getElementById("rActive").value = edit ? String(r.active) : "true";
+  document.getElementById("rPlace").value = edit ? r.place : "";
+  document.getElementById("rDates").value = edit ? r.dates : "";
+  document.getElementById("rPrice").value = edit ? r.price : 550;
+  document.getElementById("rCap").value = edit ? r.capacity : 20;
+  document.getElementById("retreatModal").style.display = "flex";
+}
+
+function saveRetreatModal() {
+  const name = document.getElementById("rName").value.trim();
+  if (!name) return alert("Escribe el nombre del retiro o taller.");
+  const data = {
+    name,
+    element: document.getElementById("rElement").value,
+    active: document.getElementById("rActive").value === "true",
+    place: document.getElementById("rPlace").value.trim() || "Por definir",
+    dates: document.getElementById("rDates").value.trim() || "Por definir",
+    price: Number(document.getElementById("rPrice").value) || 0,
+    capacity: Number(document.getElementById("rCap").value) || 20
+  };
+  if (isEditingRetreat) {
+    Object.assign(current(), data);
+  } else {
+    const id = "r" + Date.now();
+    state.retreats.push({ id, ...data, participants: [], expenses: [], team: [], checklist: [], plan: [] });
+    state.activeId = id;
+  }
+  closeModal("retreatModal");
+  saveState(true);
+}
+
+function switchRetreat(id) {
+  state.activeId = id;
+  saveState(false);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function openLogin() { document.getElementById("loginModal").style.display = "flex"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+function checkLogin() {
+  if (document.getElementById("loginPass").value === state.adminPass) {
     closeModal("loginModal");
+    document.getElementById("loginPass").value = "";
     document.getElementById("publicView").classList.add("hidden");
     document.getElementById("adminView").classList.remove("hidden");
     document.getElementById("btnAdminLogin").classList.add("hidden");
     document.getElementById("btnAdminLogout").classList.remove("hidden");
-    document.getElementById("headerSubtitle").textContent = "Panel Administrativo del Encargado";
-    renderAll();
   } else {
     alert("Contraseña incorrecta.");
   }
 }
 
 function logoutAdmin() {
-  isAdmin = false;
   document.getElementById("adminView").classList.add("hidden");
   document.getElementById("publicView").classList.remove("hidden");
   document.getElementById("btnAdminLogout").classList.add("hidden");
   document.getElementById("btnAdminLogin").classList.remove("hidden");
-  document.getElementById("headerSubtitle").textContent = "Portal de Inscripción y Gestión Integral";
-  renderPublicView();
 }
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove("open");
+function saveConfig() {
+  state.sheetsUrl = document.getElementById("sheetsUrl").value.trim();
+  const p = document.getElementById("adminPassInput").value.trim();
+  if (p) state.adminPass = p;
+  saveState(false);
+  alert("Configuración guardada.");
 }
 
-function showTab(id, btn) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  btn.classList.add("active");
-}
-
-function switchRetreat(id) {
-  state.activeId = id;
-  saveLocal(false);
-}
-
-function createNewRetreat() {
-  const name = prompt("Nombre del nuevo Retiro o Taller:");
-  if (!name) return;
-  const r = defaultRetreat(name.trim());
-  state.retreats.push(r);
-  state.activeId = r.id;
-  saveLocal(true);
-}
-
-/* ==================== RENDERIZADO ADMIN ==================== */
-function renderAll() {
-  const sel = document.getElementById("adminRetreatSelect");
-  sel.innerHTML = state.retreats.map(r =>
-    `<option value="${r.id}" ${r.id === state.activeId ? "selected" : ""}>${esc(r.name)}</option>`
-  ).join("");
-
-  const r = current();
-  document.getElementById("retName").value = r.name || "";
-  document.getElementById("retLocation").value = r.location || "";
-  document.getElementById("retDates").value = r.dates || "";
-  document.getElementById("retPrice").value = r.price || 0;
-  document.getElementById("retCapacity").value = r.capacity || 20;
-
-  renderParticipants();
-  renderExpenses();
-  renderTeam();
-  renderChecklist();
-  renderSchedule();
-  renderSummary();
-}
-
-function renderParticipants() {
-  const r = current();
-  const q = (document.getElementById("filterPartSearch").value || "").toLowerCase();
-  const st = document.getElementById("filterPartStatus").value;
-  const tbody = document.getElementById("partTableBody");
-
-  const list = (r.participants || []).filter(p => {
-    const matchText = (p.name || "").toLowerCase().includes(q) || (p.phone || "").includes(q);
-    if (!matchText) return false;
-    const fee = Number(p.fee ?? r.price ?? 0);
-    const paid = Number(p.paid || 0);
-    if (st === "pending_conf") return !p.confirmed;
-    if (st === "confirmed") return !!p.confirmed;
-    if (st === "debt") return (fee - paid) > 0;
-    if (st === "waitlist") return !!p.waitlist;
-    return true;
-  });
-
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="muted">No hay participantes registrados con este filtro.</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = list.map(p => {
-    const fee = Number(p.fee ?? r.price ?? 0);
-    const paid = Number(p.paid || 0);
-    const debt = Math.max(0, fee - paid);
-    const hasAlert = (p.allergies && p.allergies !== "Ninguna") || (p.medical && p.medical !== "Ninguna");
-
-    return `<tr>
-      <td>
-        <strong>${esc(p.name)}</strong><br>
-        <span class="muted">Tel: ${esc(p.phone)}</span>
-      </td>
-      <td>
-        ${p.waitlist ? '<span class="pill pill-warn">Lista de Espera</span>' : '<span class="pill pill-ok">Cupo Asignado</span>'}<br>
-        <div style="margin-top:4px;">
-          ${p.confirmed ? '<span class="pill pill-ok">Confirmado ✓</span>' : '<span class="pill pill-bad">Sin confirmar</span>'}
-        </div>
-      </td>
-      <td>
-        Pagado: <strong>Bs ${paid.toFixed(0)}</strong> / ${fee.toFixed(0)}<br>
-        <span style="color:${debt > 0 ? 'var(--danger)' : 'var(--success)'}; font-weight:600;">
-          ${debt > 0 ? 'Saldo: Bs ' + debt.toFixed(0) : 'Saldado ✓'}
-        </span>
-      </td>
-      <td>
-        ${hasAlert ? '<span class="pill pill-warn">Ver alerta médica</span>' : '<span class="muted">Sin alertas</span>'}
-      </td>
-      <td>
-        <div style="display:flex; flex-wrap:wrap; gap:4px;">
-          <button class="btn-wa btn-sm" onclick="sendWhatsAppConfirmation('${p.id}')">Confirmar WA</button>
-          <button class="btn-outline btn-sm" onclick="viewParticipantModal('${p.id}')">Ficha</button>
-          <button class="btn-outline btn-sm" onclick="registerPayment('${p.id}')">+ Pago</button>
-          <button class="btn-danger btn-sm" onclick="deleteParticipant('${p.id}')">X</button>
-        </div>
-      </td>
-    </tr>`;
-  }).join("");
-}
-
-function sendWhatsAppConfirmation(pid) {
-  const r = current();
-  const p = r.participants.find(x => x.id === pid);
-  if (!p) return;
-
-  p.confirmed = true;
-  p.waitlist = false;
-  saveLocal(true);
-
-  let cleanPhone = (p.phone || "").replace(/\D/g, "");
-  if (cleanPhone.length === 8) cleanPhone = "591" + cleanPhone; // Prefijo Bolivia por defecto si son 8 dígitos
-
-  const fee = Number(p.fee ?? r.price ?? 0);
-  const paid = Number(p.paid || 0);
-  const debt = Math.max(0, fee - paid);
-
-  const msg = `Hola ${p.name}, te saludamos del equipo de la *Abuela Carmiña*. Tu inscripción para *${r.name}* (${r.dates || "próxima edición"} - ${r.location || ""}) ha sido *CONFIRMADA*. ` +
-    (debt > 0 ? `Registramos tu abono de Bs ${paid.toFixed(0)} (saldo pendiente: Bs ${debt.toFixed(0)}). ` : `Tu aporte de Bs ${paid.toFixed(0)} está completo. `) +
-    `¡Nos vemos en el círculo!`;
-
-  window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-function viewParticipantModal(pid) {
-  const r = current();
-  const p = r.participants.find(x => x.id === pid);
-  if (!p) return;
-  document.getElementById("modalPartTitle").textContent = "Ficha: " + p.name;
-  document.getElementById("modalPartBody").innerHTML = `
-    <p><strong>Teléfono:</strong> ${esc(p.phone)}</p>
-    <p><strong>Contacto de Emergencia:</strong> ${esc(p.emergency || "No registrado")}</p>
-    <p><strong>Alergias / Dieta:</strong> ${esc(p.allergies || "Ninguna")}</p>
-    <p><strong>Condiciones Médicas / Medicación:</strong> ${esc(p.medical || "Ninguna")}</p>
-    <p><strong>Fecha de solicitud:</strong> ${esc(p.createdAt || "-")}</p>
-  `;
-  document.getElementById("partModal").classList.add("open");
-}
-
-function registerPayment(pid) {
-  const r = current();
-  const p = r.participants.find(x => x.id === pid);
-  if (!p) return;
-  const add = prompt(`Monto adicional pagado por ${p.name} (Bs):`, "0");
-  if (add === null) return;
-  const num = Number(add);
-  if (!isNaN(num) && num >= 0) {
-    p.paid = Number(p.paid || 0) + num;
-    saveLocal(true);
+async function syncToCloud(silent = false) {
+  if (!state.sheetsUrl) return;
+  document.getElementById("syncStatus").textContent = "Guardando...";
+  try {
+    const res = await fetch(state.sheetsUrl, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "save_all", data: state })
+    });
+    const json = JSON.parse(await res.text());
+    if (json.status === "ok") {
+      document.getElementById("syncStatus").textContent = "Sincronizado ✓";
+      if (!silent) alert("Datos sincronizados con Google Sheets.");
+    } else throw new Error(json.message || "Error");
+  } catch (e) {
+    document.getElementById("syncStatus").textContent = "Error sync";
+    if (!silent) alert("Error al sincronizar: " + e.message);
   }
 }
 
-function deleteParticipant(pid) {
-  if (!confirm("¿Eliminar este participante?")) return;
-  const r = current();
-  r.participants = r.participants.filter(x => x.id !== pid);
-  saveLocal(true);
-}
-
-/* ==================== GASTOS Y PROVEEDORES ==================== */
-function toggleExpenseSubtype() {
-  const cat = document.getElementById("expCat").value;
-  const lbl = document.getElementById("expSubtypeLabel");
-  if (cat === "Logística y Traslados") lbl.classList.remove("hidden");
-  else lbl.classList.add("hidden");
-}
-
-function addExpense(e) {
-  e.preventDefault();
-  const r = current();
-  const cat = document.getElementById("expCat").value;
-  r.expenses.push({
-    id: "g-" + Date.now(),
-    category: cat,
-    subtype: cat === "Logística y Traslados" ? document.getElementById("expSubtype").value : "",
-    concept: document.getElementById("expConcept").value.trim(),
-    amount: Number(document.getElementById("expAmount").value || 0),
-    paid: document.getElementById("expPaid").value === "true",
-    notes: document.getElementById("expNotes").value.trim()
-  });
-  e.target.reset();
-  toggleExpenseSubtype();
-  saveLocal(true);
-}
-
-function renderExpenses() {
-  const r = current();
-  const tbody = document.getElementById("expTableBody");
-  if (!r.expenses.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="muted">Sin gastos registrados.</td></tr>`;
-    return;
+async function syncFromCloud(silent = false) {
+  if (!state.sheetsUrl) return;
+  document.getElementById("syncStatus").textContent = "Cargando...";
+  try {
+    const res = await fetch(state.sheetsUrl);
+    const json = JSON.parse(await res.text());
+    if (json.status === "ok" && json.data && json.data.retreats) {
+      state = { ...state, ...json.data };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      document.getElementById("syncStatus").textContent = "Actualizado ✓";
+      if (!silent) alert("Datos cargados desde Google Sheets.");
+    } else {
+      document.getElementById("syncStatus").textContent = "Listo";
+    }
+  } catch (e) {
+    document.getElementById("syncStatus").textContent = "Local";
   }
-  tbody.innerHTML = r.expenses.map(g => `<tr>
-    <td><strong>${esc(g.category)}</strong>${g.subtype ? '<br><span class="muted">' + esc(g.subtype) + '</span>' : ''}</td>
-    <td>${esc(g.concept)}${g.notes ? '<br><span class="muted">' + esc(g.notes) + '</span>' : ''}</td>
-    <td>Bs ${Number(g.amount).toFixed(2)}</td>
-    <td>${g.paid ? '<span class="pill pill-ok">Pagado</span>' : '<span class="pill pill-warn">Pendiente</span>'}</td>
-    <td>
-      <button class="btn-outline btn-sm" onclick="toggleExpensePaid('${g.id}')">Cambiar estado</button>
-      <button class="btn-danger btn-sm" onclick="deleteExpense('${g.id}')">X</button>
-    </td>
-  </tr>`).join("");
 }
 
-function toggleExpensePaid(gid) {
-  const g = current().expenses.find(x => x.id === gid);
-  if (g) { g.paid = !g.paid; saveLocal(true); }
-}
-
-function deleteExpense(gid) {
-  if (!confirm("¿Eliminar gasto?")) return;
-  const r = current();
-  r.expenses = r.expenses.filter(x => x.id !== gid);
-  saveLocal(true);
-}
-
-/* ==================== EQUIPO ==================== */
-function addTeamMember(e) {
-  e.preventDefault();
-  current().team.push({
-    id: "t-" + Date.now(),
-    name: document.getElementById("teamName").value.trim(),
-    role: document.getElementById("teamRole").value,
-    phone: document.getElementById("teamPhone").value.trim(),
-    honorarium: Number(document.getElementById("teamHon").value || 0),
-    allowance: Number(document.getElementById("teamAllow").value || 0),
-    paid: document.getElementById("teamPaid").value === "true"
-  });
-  e.target.reset();
-  saveLocal(true);
-}
-
-function renderTeam() {
-  const r = current();
-  const tbody = document.getElementById("teamTableBody");
-  if (!r.team.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="muted">Sin asistentes registrados.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = r.team.map(t => {
-    const tot = Number(t.honorarium || 0) + Number(t.allowance || 0);
-    return `<tr>
-      <td><strong>${esc(t.name)}</strong><br><span class="muted">${esc(t.phone || "")}</span></td>
-      <td>${esc(t.role)}</td>
-      <td>Bs ${Number(t.honorarium || 0).toFixed(0)}</td>
-      <td>Bs ${Number(t.allowance || 0).toFixed(0)}</td>
-      <td><strong>Bs ${tot.toFixed(0)}</strong></td>
-      <td>${t.paid ? '<span class="pill pill-ok">Pagado</span>' : '<span class="pill pill-warn">Pendiente</span>'}</td>
-      <td>
-        <button class="btn-outline btn-sm" onclick="toggleTeamPaid('${t.id}')">Estado</button>
-        <button class="btn-danger btn-sm" onclick="deleteTeam('${t.id}')">X</button>
-      </td>
-    </tr>`;
-  }).join("");
-}
-
-function toggleTeamPaid(tid) {
-  const t = current().team.find(x => x.id === tid);
-  if (t) { t.paid = !t.paid; saveLocal(true); }
-}
-
-function deleteTeam(tid) {
-  const r = current();
-  r.team = r.team.filter(x => x.id !== tid);
-  saveLocal(true);
-}
-
-/* ==================== CHECKLIST ==================== */
-function addChecklistItem(e) {
-  e.preventDefault();
-  current().checklist.push({
-    id: "c-" + Date.now(),
-    name: document.getElementById("chkName").value.trim(),
-    type: document.getElementById("chkType").value,
-    done: false
-  });
-  e.target.reset();
-  saveLocal(true);
-}
-
-function renderChecklist() {
-  const r = current();
-  document.getElementById("chkTableBody").innerHTML = (r.checklist || []).map(c => `<tr>
-    <td><input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleCheck('${c.id}')"></td>
-    <td style="${c.done ? 'text-decoration:line-through; opacity:0.6;' : ''}">${esc(c.name)}</td>
-    <td>${esc(c.type)}</td>
-    <td><button class="btn-danger btn-sm" onclick="deleteCheck('${c.id}')">X</button></td>
-  </tr>`).join("");
-}
-
-function toggleCheck(cid) {
-  const c = current().checklist.find(x => x.id === cid);
-  if (c) { c.done = !c.done; saveLocal(true); }
-}
-
-function deleteCheck(cid) {
-  const r = current();
-  r.checklist = r.checklist.filter(x => x.id !== cid);
-  saveLocal(true);
-}
-
-/* ==================== PLAN Y DURACIÓN ==================== */
-function updateRetreatMeta() {
-  const r = current();
-  r.name = document.getElementById("retName").value.trim() || r.name;
-  r.location = document.getElementById("retLocation").value.trim();
-  r.dates = document.getElementById("retDates").value.trim();
-  r.price = Number(document.getElementById("retPrice").value || 0);
-  r.capacity = Number(document.getElementById("retCapacity").value || 20);
-  saveLocal(true);
-}
-
-function calcBlockMinutes(start, end) {
-  if (!start || !end) return 0;
-  const [sh, sm] = start.split(":").map(Number);
-  const [eh, em] = end.split(":").map(Number);
-  let diff = (eh * 60 + em) - (sh * 60 + sm);
-  if (diff < 0) diff += 24 * 60;
-  return diff;
-}
-
-function addScheduleBlock(e) {
-  e.preventDefault();
-  current().schedule.push({
-    id: "s-" + Date.now(),
-    day: Number(document.getElementById("schDay").value || 1),
-    start: document.getElementById("schStart").value,
-    end: document.getElementById("schEnd").value,
-    title: document.getElementById("schTitle").value.trim(),
-    resp: document.getElementById("schResp").value.trim()
-  });
-  e.target.reset();
-  saveLocal(true);
-}
-
-function renderSchedule() {
-  const r = current();
-  const sorted = [...(r.schedule || [])].sort((a, b) => a.day - b.day || a.start.localeCompare(b.start));
-  const daysSet = new Set();
-  let totalMins = 0;
-
-  document.getElementById("schTableBody").innerHTML = sorted.map(s => {
-    daysSet.add(s.day);
-    const mins = calcBlockMinutes(s.start, s.end);
-    totalMins += mins;
-    const hrs = (mins / 60).toFixed(1);
-    return `<tr>
-      <td>Día ${s.day}</td>
-      <td>${s.start} - ${s.end}</td>
-      <td>${hrs} h</td>
-      <td><strong>${esc(s.title)}</strong></td>
-      <td>${esc(s.resp || "-")}</td>
-      <td><button class="btn-danger btn-sm" onclick="deleteSchedule('${s.id}')">X</button></td>
-    </tr>`;
-  }).join("");
-
-  const totalHours = (totalMins / 60).toFixed(1);
-  document.getElementById("retDurationCalc").value = `${daysSet.size || 1} día(s) / ${totalHours} horas totales`;
-}
-
-function deleteSchedule(sid) {
-  const r = current();
-  r.schedule = r.schedule.filter(x => x.id !== sid);
-  saveLocal(true);
-}
-
-/* ==================== RESUMEN FINANCIERO ==================== */
-function renderSummary() {
-  const r = current();
-  const activeParts = (r.participants || []).filter(p => !p.waitlist);
-  const incomeCollected = activeParts.reduce((acc, p) => acc + Number(p.paid || 0), 0);
-  const incomeExpected = activeParts.reduce((acc, p) => acc + Number(p.fee ?? r.price ?? 0), 0);
-  const pendingReceivable = Math.max(0, incomeExpected - incomeCollected);
-
-  const expTotal = (r.expenses || []).reduce((acc, g) => acc + Number(g.amount || 0), 0);
-  const teamTotal = (r.team || []).reduce((acc, t) => acc + Number(t.honorarium || 0) + Number(t.allowance || 0), 0);
-  const totalCosts = expTotal + teamTotal;
-  const netBalance = incomeCollected - totalCosts;
-
-  document.getElementById("kpiContainer").innerHTML = `
-    <div class="kpi"><div class="label">Inscritos / Cupo</div><div class="val">${activeParts.length} / ${r.capacity || 20}</div></div>
-    <div class="kpi"><div class="label">Ingresos Cobrados</div><div class="val" style="color:var(--success)">Bs ${incomeCollected.toFixed(0)}</div></div>
-    <div class="kpi"><div class="label">Por Cobrar (Saldos)</div><div class="val" style="color:var(--warning)">Bs ${pendingReceivable.toFixed(0)}</div></div>
-    <div class="kpi"><div class="label">Egresos Totales (Prov + Equipo)</div><div class="val" style="color:var(--danger)">Bs ${totalCosts.toFixed(0)}</div></div>
-    <div class="kpi"><div class="label">Balance Neto Actual</div><div class="val" style="color:${netBalance >= 0 ? 'var(--success)' : 'var(--danger)'}">Bs ${netBalance.toFixed(0)}</div></div>
-  `;
-
-  const cats = {};
-  (r.expenses || []).forEach(g => {
-    if (!cats[g.category]) cats[g.category] = { tot: 0, paid: 0 };
-    cats[g.category].tot += Number(g.amount || 0);
-    if (g.paid) cats[g.category].paid += Number(g.amount || 0);
-  });
-  cats["Equipo y Viáticos"] = {
-    tot: teamTotal,
-    paid: (r.team || []).filter(t => t.paid).reduce((a, t) => a + Number(t.honorarium || 0) + Number(t.allowance || 0), 0)
-  };
-
-  document.getElementById("expenseSummaryBody").innerHTML = Object.entries(cats).map(([k, v]) => `<tr>
-    <td>${esc(k)}</td>
-    <td>Bs ${v.tot.toFixed(2)}</td>
-    <td>Bs ${v.paid.toFixed(2)}</td>
-    <td>Bs ${(v.tot - v.paid).toFixed(2)}</td>
-  </tr>`).join("");
-}
-
-/* ==================== EXPORT / IMPORT JSON ==================== */
-function exportJson() {
+function exportJSON() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "respaldo_retiros_carmina.json";
+  a.download = "respaldo_retiros_abuela_carmina.json";
   a.click();
-}
-
-function importJson(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      const parsed = JSON.parse(ev.target.result);
-      if (parsed && parsed.retreats) {
-        state = parsed;
-        saveLocal(true);
-        alert("Respaldo importado correctamente.");
-      }
-    } catch (err) {
-      alert("Archivo JSON inválido.");
-    }
-  };
-  reader.readAsText(file);
-}
-
-function esc(str) {
-  return String(str || "").replace(/[&<>"']/g, m => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[m]));
 }
 
 init();
