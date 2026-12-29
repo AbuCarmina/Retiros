@@ -405,10 +405,48 @@
   </div>
 </div>
 
+<!-- MODAL EDITAR PARTICIPANTE -->
+<div id="partModal" class="modal-bg">
+  <div class="modal">
+    <h3>Editar Datos del Participante</h3>
+    <div class="grid">
+      <label style="grid-column:1/-1;">Nombre completo *<input id="epName" required></label>
+      <label>Teléfono / WhatsApp *<input id="epPhone" required></label>
+      <label>Ciudad de procedencia<input id="epCity"></label>
+      <label>Tipo de alimentación
+        <select id="epDiet">
+          <option value="Omnívora">Omnívora</option>
+          <option value="Vegetariana">Vegetariana</option>
+        </select>
+      </label>
+      <label>Estado del aporte único
+        <select id="epPaid">
+          <option value="true">Pagado (100%)</option>
+          <option value="false">Pendiente</option>
+        </select>
+      </label>
+      <label style="grid-column:1/-1;">Condición médica / alergias<input id="epMedical"></label>
+      <label>Contacto de emergencia<input id="epEmergName"></label>
+      <label>Teléfono de emergencia<input id="epEmergPhone"></label>
+      <label style="grid-column:1/-1;">Cupo / Lista
+        <select id="epWaitlist">
+          <option value="false">Confirmado (Dentro del cupo)</option>
+          <option value="true">En Lista de Espera</option>
+        </select>
+      </label>
+    </div>
+    <div class="row-flex" style="justify-content:flex-end; margin-top:14px;">
+      <button type="button" class="btn btn-ghost" onclick="closeModal('partModal')">Cancelar</button>
+      <button type="button" class="btn" onclick="saveParticipantEdit()">Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzQx0XkOPPz4UI2XpXGtisHXS6jqyfVmWb7psG6jGl_PftEN-xcgp-MZpmNZV8Qn4ib/exec";
-const STORAGE_KEY = "abuela_carmina_v10";
+const STORAGE_KEY = "abuela_carmina_v11";
 let isEditingRetreat = false;
+let editingPartIndex = -1;
 
 let state = {
   sheetsUrl: DEFAULT_SHEETS_URL,
@@ -454,7 +492,7 @@ function normalizeState() {
 }
 
 function init() {
-  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("abuela_carmina_v9_med") || localStorage.getItem("abuela_carmina_v8_maps");
+  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("abuela_carmina_v10") || localStorage.getItem("abuela_carmina_v9_med");
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -621,11 +659,52 @@ function renderParticipants() {
       <td><span class="badge ${p.waitlist ? 'b-warn' : 'b-ok'}">${p.waitlist ? 'Lista Espera' : 'Confirmado'}</span></td>
       <td class="row-flex">
         <a class="btn btn-sage btn-sm" style="text-decoration:none;" target="_blank" href="https://wa.me/591${String(p.phone || '').replace(/\D/g,'')}?text=${waText}">WhatsApp</a>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openEditParticipant(${i})">✏️ Editar</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="togglePayment(${i})">${paid ? 'Marcar Pendiente' : 'Confirmar Pago'}</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="delItem('participants',${i})">✕</button>
       </td>
     </tr>`;
   }).join("") || `<tr><td colspan="8" class="muted">Aún no hay participantes registrados en este retiro.</td></tr>`;
+}
+
+function openEditParticipant(i) {
+  const r = current();
+  if (!r || !r.participants[i]) return;
+  editingPartIndex = i;
+  const p = r.participants[i];
+  document.getElementById("epName").value = p.name || "";
+  document.getElementById("epPhone").value = p.phone || "";
+  document.getElementById("epCity").value = p.city || "";
+  document.getElementById("epDiet").value = getDiet(p);
+  document.getElementById("epPaid").value = String(isPaidFull(p, r.price));
+  document.getElementById("epMedical").value = getMedical(p);
+  document.getElementById("epEmergName").value = p.emergName || "";
+  document.getElementById("epEmergPhone").value = p.emergPhone || "";
+  document.getElementById("epWaitlist").value = String(Boolean(p.waitlist));
+  document.getElementById("partModal").style.display = "flex";
+}
+
+function saveParticipantEdit() {
+  const r = current();
+  if (!r || editingPartIndex < 0 || !r.participants[editingPartIndex]) return;
+  const name = document.getElementById("epName").value.trim();
+  if (!name) return alert("El nombre no puede quedar vacío.");
+  const paidFull = document.getElementById("epPaid").value === "true";
+  Object.assign(r.participants[editingPartIndex], {
+    name,
+    phone: document.getElementById("epPhone").value.trim(),
+    city: document.getElementById("epCity").value.trim(),
+    diet: document.getElementById("epDiet").value,
+    paidFull,
+    paid: paidFull ? r.price : 0,
+    medical: document.getElementById("epMedical").value.trim() || "Ninguna",
+    emergName: document.getElementById("epEmergName").value.trim(),
+    emergPhone: document.getElementById("epEmergPhone").value.trim(),
+    waitlist: document.getElementById("epWaitlist").value === "true"
+  });
+  editingPartIndex = -1;
+  closeModal("partModal");
+  saveState(true);
 }
 
 function renderFormacion() {
@@ -835,12 +914,9 @@ function clearAllLocalAndCloud() {
   if (!confirm("¿Seguro que deseas eliminar TODOS los retiros y datos para dejar la aplicación completamente en blanco?")) return;
   state.retreats = [];
   state.activeId = "";
-  localStorage.removeItem("abuela_carmina_v4");
-  localStorage.removeItem("abuela_carmina_v5");
-  localStorage.removeItem("abuela_carmina_v6_clean");
-  localStorage.removeItem("abuela_carmina_v7_clean");
   localStorage.removeItem("abuela_carmina_v8_maps");
   localStorage.removeItem("abuela_carmina_v9_med");
+  localStorage.removeItem("abuela_carmina_v10");
   saveState(true);
   alert("Base de datos vaciada.");
 }
