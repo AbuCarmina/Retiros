@@ -44,6 +44,8 @@
   .btn-ghost { background: #EEF3EE; color: var(--primary); }
   .btn-danger { background: #FDECEC; color: #A61B1B; }
   .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+  .map-link { display: inline-flex; align-items: center; gap: 5px; background: #2C4C3B; color: #fff !important; text-decoration: none; padding: 5px 11px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; margin-top: 6px; }
+  .map-link:hover { background: #4A6B5D; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
   label { display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; font-weight: 600; color: var(--primary); }
   input, select, textarea { padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: #FAFDF9; }
@@ -64,12 +66,16 @@
   .b-ok { background: #DCFCE7; color: #166534; }
   .b-warn { background: #FEF3C7; color: #92400E; }
   .b-off { background: #E5E7EB; color: #374151; }
+  .b-med { background: #FEE2E2; color: #991B1B; }
   .qr-box { display: flex; gap: 16px; align-items: center; background: #F1F6F1; border: 1px dashed var(--sage); border-radius: 12px; padding: 14px; margin-top: 12px; flex-wrap: wrap; }
-  .qr-box img { width: 130px; height: 130px; object-fit: contain; border-radius: 8px; background: #fff; padding: 4px; border: 1px solid var(--border); }
+  .qr-col { display: flex; flex-direction: column; align-items: center; max-width: 170px; text-align: center; }
+  .qr-col img { width: 135px; height: 135px; object-fit: contain; border-radius: 8px; background: #fff; padding: 4px; border: 1px solid var(--border); }
+  .qr-hint { font-size: 0.74rem; color: var(--muted); margin-top: 6px; line-height: 1.3; }
   .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-  .modal { background: #fff; border-radius: 14px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal { background: #fff; border-radius: 14px; max-width: 500px; width: 100%; padding: 20px; max-height: 92vh; overflow-y: auto; }
   .hidden { display: none !important; }
+  .field-hint { font-weight: 400; font-size: 0.78rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -127,15 +133,20 @@
           <label style="grid-column: 1 / -1;">Retiro o Taller disponible *
             <select id="pubRetreatSelect" required onchange="updatePublicRetreatInfo()"></select>
           </label>
-          <div id="pubRetreatDetails" class="muted" style="grid-column: 1 / -1; background:#F1F6F1; padding:10px; border-radius:8px;"></div>
+          <div id="pubRetreatDetails" class="muted" style="grid-column: 1 / -1; background:#F1F6F1; padding:12px; border-radius:8px;"></div>
           <label>Nombre completo *<input id="pubName" required placeholder="Ej. Ana María López"></label>
           <label>Teléfono / WhatsApp *<input id="pubPhone" required placeholder="Ej. 70012345"></label>
           <label>Ciudad de procedencia<input id="pubCity" placeholder="Ej. Santa Cruz"></label>
-          <label>Tipo de alimentación *
+          <label>Tipo de alimentación (únicas opciones disponibles) *
             <select id="pubDiet" required>
               <option value="Omnívora">Omnívora</option>
               <option value="Vegetariana">Vegetariana</option>
             </select>
+            <span class="field-hint">No se preparan menús especiales por intolerancias.</span>
+          </label>
+          <label style="grid-column: 1 / -1;">Condición médica, alergias o riesgo de salud a tener en cuenta *
+            <input id="pubMedical" required placeholder="Ej. Ninguna / Alergias, asma, hipertensión, embarazo, cirugía reciente, medicación...">
+            <span class="field-hint">Indica alergias, condiciones físicas o médicas que puedan poner en riesgo tu salud durante el retiro o dinámicas respiratorias/corporales.</span>
           </label>
           <label>Contacto de emergencia (Nombre) *<input id="pubEmergName" required placeholder="Familiar o persona cercana"></label>
           <label>Teléfono de emergencia *<input id="pubEmergPhone" required placeholder="Número disponible"></label>
@@ -148,8 +159,11 @@
         </div>
 
         <div class="qr-box">
-          <img src="qr-bisa.png" alt="QR Pago Banco BISA" onerror="this.style.display='none'">
-          <div>
+          <div class="qr-col">
+            <img src="qr-bisa.png" alt="QR Pago Banco BISA" onerror="this.style.display='none'">
+            <span class="qr-hint">📱 Mantén presionada la imagen del QR hasta que aparezcan las opciones (Copiar, Descargar o Abrir en otra pestaña) para escanearlo en tu app bancaria.</span>
+          </div>
+          <div style="flex:1; min-width:220px;">
             <strong>Intercambio Energético (Pago Único) · Datos de Transferencia</strong>
             <div class="muted" style="margin-top:4px;">
               Banco: <strong>Banco BISA</strong> · Cuenta: <strong>1127522401</strong><br>
@@ -212,7 +226,7 @@
           </div>
           <div style="overflow-x:auto;">
             <table>
-              <thead><tr><th>Nombre</th><th>WhatsApp</th><th>Alimentación</th><th>Pago Único</th><th>Emergencia</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <thead><tr><th>Nombre</th><th>WhatsApp</th><th>Alimentación</th><th>Condición / Alergias</th><th>Pago Único</th><th>Emergencia</th><th>Estado</th><th>Acciones</th></tr></thead>
               <tbody id="partTable"></tbody>
             </table>
           </div>
@@ -376,8 +390,11 @@
           <option value="false">Inactivo (Histórico / Cerrado)</option>
         </select>
       </label>
-      <label>Ciudad / Lugar<input id="rPlace" placeholder="Ej. Santa Cruz de la Sierra"></label>
-      <label>Fechas referenciales<input id="rDates" placeholder="Ej. Sábado 09 de Enero"></label>
+      <label style="grid-column:1/-1;">Lugar / Sede *<input id="rPlace" placeholder="Ej. Jekuaá Urubó Bosque Escuela · Porongo"></label>
+      <label style="grid-column:1/-1;">Enlace de Google Maps (opcional — si se deja vacío se genera automático)
+        <input id="rMapUrl" type="url" placeholder="https://maps.app.goo.gl/... o https://www.google.com/maps/...">
+      </label>
+      <label>Fechas referenciales<input id="rDates" placeholder="Ej. Sábado 09 de Enero · 7:50 am a 8:00 pm"></label>
       <label>Aporte Único (Bs)<input id="rPrice" type="number" min="0" value="600"></label>
       <label>Cupo máximo<input id="rCap" type="number" min="1" value="20"></label>
     </div>
@@ -390,7 +407,7 @@
 
 <script>
 const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzQx0XkOPPz4UI2XpXGtisHXS6jqyfVmWb7psG6jGl_PftEN-xcgp-MZpmNZV8Qn4ib/exec";
-const STORAGE_KEY = "abuela_carmina_v7_clean";
+const STORAGE_KEY = "abuela_carmina_v10";
 let isEditingRetreat = false;
 
 let state = {
@@ -400,6 +417,13 @@ let state = {
   retreats: []
 };
 
+function getMapHref(r) {
+  if (r.mapUrl && String(r.mapUrl).trim().startsWith("http")) {
+    return String(r.mapUrl).trim();
+  }
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.place || "");
+}
+
 function isPaidFull(p, price) {
   if (typeof p.paidFull === "boolean") return p.paidFull;
   return (Number(p.paid) || 0) >= price && price > 0;
@@ -407,8 +431,12 @@ function isPaidFull(p, price) {
 
 function getDiet(p) {
   if (p.diet === "Vegetariana" || p.diet === "Omnívora") return p.diet;
-  if (p.allergies && p.allergies.toLowerCase().includes("veg")) return "Vegetariana";
   return "Omnívora";
+}
+
+function getMedical(p) {
+  const val = String(p.medical || "").trim();
+  return val || "Ninguna";
 }
 
 function normalizeState() {
@@ -416,6 +444,7 @@ function normalizeState() {
   state.retreats.forEach(r => {
     if (typeof r.active === "undefined") r.active = true;
     if (!r.element) r.element = "Integral";
+    if (!r.mapUrl) r.mapUrl = "";
     if (!Array.isArray(r.participants)) r.participants = [];
     if (!Array.isArray(r.expenses)) r.expenses = [];
     if (!Array.isArray(r.team)) r.team = [];
@@ -425,7 +454,7 @@ function normalizeState() {
 }
 
 function init() {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("abuela_carmina_v9_med") || localStorage.getItem("abuela_carmina_v8_maps");
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -512,7 +541,12 @@ function updatePublicRetreatInfo() {
   if (!r) return;
   const confirmed = r.participants.filter(p => !p.waitlist).length;
   const avail = Math.max(0, r.capacity - confirmed);
-  document.getElementById("pubRetreatDetails").innerHTML = `<strong>Lugar:</strong> ${r.place} · <strong>Fechas:</strong> ${r.dates} · <strong>Aporte Único:</strong> Bs ${r.price} · <strong>Cupos disponibles:</strong> ${avail > 0 ? avail : "Lista de espera"}`;
+  const mapUrl = getMapHref(r);
+  document.getElementById("pubRetreatDetails").innerHTML = `
+    <div><strong>Lugar:</strong> ${r.place} · <strong>Fechas:</strong> ${r.dates}</div>
+    <div style="margin-top:4px;"><strong>Aporte Único:</strong> Bs ${r.price} · <strong>Cupos disponibles:</strong> ${avail > 0 ? avail : "Lista de espera"}</div>
+    <div><a class="map-link" href="${mapUrl}" target="_blank" rel="noopener">📍 Ver ubicación en Google Maps</a></div>
+  `;
 }
 
 function submitPublicRegistration(e) {
@@ -521,12 +555,14 @@ function submitPublicRegistration(e) {
   if (!r) return;
   const confirmed = r.participants.filter(p => !p.waitlist).length;
   const paidFull = document.getElementById("pubPaidStatus").value === "true";
+  const mapUrl = getMapHref(r);
   const p = {
     id: "p" + Date.now(),
     name: document.getElementById("pubName").value.trim(),
     phone: document.getElementById("pubPhone").value.trim(),
     city: document.getElementById("pubCity").value.trim(),
     diet: document.getElementById("pubDiet").value,
+    medical: document.getElementById("pubMedical").value.trim() || "Ninguna",
     paidFull,
     paid: paidFull ? r.price : 0,
     emergName: document.getElementById("pubEmergName").value.trim(),
@@ -537,7 +573,14 @@ function submitPublicRegistration(e) {
   saveState(true);
   const rec = document.getElementById("publicReceipt");
   rec.classList.remove("hidden");
-  rec.innerHTML = `<strong>¡Solicitud enviada con éxito, ${p.name}!</strong><br>Retiro: ${r.name} · Alimentación: <strong>${p.diet}</strong> · Pago Único (Bs ${r.price}): <strong>${paidFull ? "Pagado" : "Pendiente de transferencia"}</strong>.<br>${p.waitlist ? "<em>Nota: El cupo está lleno; quedaste en lista de espera prioritaria.</em>" : "Pronto recibirás confirmación por WhatsApp."}`;
+  rec.innerHTML = `
+    <strong>¡Solicitud enviada con éxito, ${p.name}!</strong><br>
+    Retiro: ${r.name} (${r.place})<br>
+    Alimentación: <strong>${p.diet}</strong> · Condición / Alergias: <strong>${p.medical}</strong><br>
+    Pago Único (Bs ${r.price}): <strong>${paidFull ? "Pagado" : "Pendiente de transferencia"}</strong>.<br>
+    ${p.waitlist ? "<em>Nota: El cupo está lleno; quedaste en lista de espera prioritaria.</em><br>" : "Pronto recibirás confirmación por WhatsApp.<br>"}
+    <a class="map-link" href="${mapUrl}" target="_blank" rel="noopener">📍 Abrir ubicación en Google Maps</a>
+  `;
   e.target.reset();
   updatePublicRetreatInfo();
 }
@@ -550,6 +593,7 @@ function renderParticipants() {
   const totalCollected = paidCount * r.price;
   const omnivCount = r.participants.filter(p => getDiet(p) === "Omnívora").length;
   const vegCount = r.participants.filter(p => getDiet(p) === "Vegetariana").length;
+  const mapUrl = getMapHref(r);
 
   document.getElementById("partKpis").innerHTML = `
     <div class="kpi"><small>Inscritos / Cupo</small><strong>${r.participants.length} / ${r.capacity}</strong></div>
@@ -560,11 +604,18 @@ function renderParticipants() {
   document.getElementById("partTable").innerHTML = r.participants.map((p, i) => {
     const paid = isPaidFull(p, r.price);
     const diet = getDiet(p);
-    const waText = encodeURIComponent(`Hola ${p.name}, desde la Escuela de la Abuela Carmiña confirmamos tu inscripción al *${r.name}* (${r.place}). Menú: ${diet}. Estado del aporte único (Bs ${r.price}): ${paid ? "PAGADO ✓" : "PENDIENTE"}. ¡Te esperamos!`);
+    const med = getMedical(p);
+    const hasMedRisk = med.toLowerCase() !== "ninguna" && med.toLowerCase() !== "ninguno" && med !== "-";
+    const waText = encodeURIComponent(`Hola ${p.name}, desde la Escuela de la Abuela Carmiña confirmamos tu inscripción al *${r.name}* en *${r.place}*.
+📍 Ubicación Google Maps: ${mapUrl}
+🍽️ Menú: ${diet}
+💫 Aporte único (Bs ${r.price}): ${paid ? "PAGADO ✓" : "PENDIENTE"}.
+¡Te esperamos!`);
     return `<tr>
       <td><strong>${p.name}</strong><br><span class="muted">${p.city || ""}</span></td>
       <td>${p.phone}</td>
       <td><span class="badge ${diet==='Vegetariana'?'b-ok':'b-off'}">${diet}</span></td>
+      <td><span class="badge ${hasMedRisk?'b-med':'b-off'}">${med}</span></td>
       <td><span class="badge ${paid?'b-ok':'b-warn'}">${paid ? 'Pagado (Bs '+r.price+')' : 'Pendiente'}</span></td>
       <td><small>${p.emergName}<br>${p.emergPhone}</small></td>
       <td><span class="badge ${p.waitlist ? 'b-warn' : 'b-ok'}">${p.waitlist ? 'Lista Espera' : 'Confirmado'}</span></td>
@@ -574,7 +625,7 @@ function renderParticipants() {
         <button type="button" class="btn btn-danger btn-sm" onclick="delItem('participants',${i})">✕</button>
       </td>
     </tr>`;
-  }).join("") || `<tr><td colspan="7" class="muted">Aún no hay participantes registrados en este retiro.</td></tr>`;
+  }).join("") || `<tr><td colspan="8" class="muted">Aún no hay participantes registrados en este retiro.</td></tr>`;
 }
 
 function renderFormacion() {
@@ -662,10 +713,12 @@ function addManualParticipant() {
   if (!name) return;
   const phone = prompt("WhatsApp:") || "";
   const isVeg = confirm("¿Prefiere alimentación VEGETARIANA?\n(Aceptar = Vegetariana / Cancelar = Omnívora)");
+  const medical = prompt("¿Condición médica, alergias o riesgo de salud a tener en cuenta? (Dejar en 'Ninguna' si no aplica):", "Ninguna") || "Ninguna";
   const paidFull = confirm("¿Ya realizó el PAGO ÚNICO completo?\n(Aceptar = Pagado / Cancelar = Pendiente)");
   current().participants.push({
     id: "p" + Date.now(), name: name.trim(), phone, city: "",
     diet: isVeg ? "Vegetariana" : "Omnívora",
+    medical: medical.trim(),
     paidFull, paid: paidFull ? current().price : 0,
     emergName: "-", emergPhone: "-", waitlist: false
   });
@@ -744,9 +797,10 @@ function openRetreatModal(edit) {
   if (edit && !r) return;
   document.getElementById("retreatModalTitle").textContent = edit ? "Editar Retiro / Cambiar Estado" : "Nuevo Retiro / Taller";
   document.getElementById("rName").value = edit ? r.name : "";
-  document.getElementById("rElement").value = edit ? r.element : "Fuego";
+  document.getElementById("rElement").value = edit ? r.element : "Integral";
   document.getElementById("rActive").value = edit ? String(r.active) : "true";
-  document.getElementById("rPlace").value = edit ? r.place : "";
+  document.getElementById("rPlace").value = edit ? r.place : "Jekuaá Urubó Bosque Escuela · Porongo";
+  document.getElementById("rMapUrl").value = edit ? (r.mapUrl || "") : "";
   document.getElementById("rDates").value = edit ? r.dates : "";
   document.getElementById("rPrice").value = edit ? r.price : 600;
   document.getElementById("rCap").value = edit ? r.capacity : 20;
@@ -761,6 +815,7 @@ function saveRetreatModal() {
     element: document.getElementById("rElement").value,
     active: document.getElementById("rActive").value === "true",
     place: document.getElementById("rPlace").value.trim() || "Por definir",
+    mapUrl: document.getElementById("rMapUrl").value.trim(),
     dates: document.getElementById("rDates").value.trim() || "Por definir",
     price: Number(document.getElementById("rPrice").value) || 0,
     capacity: Number(document.getElementById("rCap").value) || 20
@@ -777,14 +832,17 @@ function saveRetreatModal() {
 }
 
 function clearAllLocalAndCloud() {
-  if (!confirm("¿Seguro que deseas eliminar TODOS los retiros y datos de muestra para dejar la aplicación completamente en blanco?")) return;
+  if (!confirm("¿Seguro que deseas eliminar TODOS los retiros y datos para dejar la aplicación completamente en blanco?")) return;
   state.retreats = [];
   state.activeId = "";
   localStorage.removeItem("abuela_carmina_v4");
   localStorage.removeItem("abuela_carmina_v5");
   localStorage.removeItem("abuela_carmina_v6_clean");
+  localStorage.removeItem("abuela_carmina_v7_clean");
+  localStorage.removeItem("abuela_carmina_v8_maps");
+  localStorage.removeItem("abuela_carmina_v9_med");
   saveState(true);
-  alert("Base de datos vaciada. Ya puedes crear el primer retiro oficial.");
+  alert("Base de datos vaciada.");
 }
 
 function switchRetreat(id) {
